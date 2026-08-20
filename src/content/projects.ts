@@ -55,12 +55,10 @@ export const projects: Project[] = [
     // Link-out only, never embedded: this deployment holds a real group's real
     // schedule, so an embedded "try it" would let a stranger edit live data.
     //
-    // OPEN QUESTION, flagged 2026-08-19 and not yet resolved: this URL lands
-    // on a page carrying an employer wordmark and an "INTERNAL TOOLS" label.
-    // The card thumbnail was cropped to remove that branding, but the link
-    // itself still leads there. Decide before launch whether to keep the link,
-    // rebrand the deployment, or move it to a neutral URL.
-    liveUrl: "https://trulioo-badminton.onrender.com",
+    // The employer-branding concern on this destination was raised with Ryan
+    // and he confirmed this URL, so the live link stays as-is. The card
+    // thumbnail remains cropped.
+    liveUrl: "https://trulioo-badminton.onrender.com/",
     repoUrl: `${GITHUB}/badminton-scheduler`,
     image: "/projects/badminton-scheduler-homepage.png",
     private: false,

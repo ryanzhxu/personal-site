@@ -26,10 +26,7 @@ export const site = {
   ],
 
   contact: {
-    // NEEDS CONFIRMATION before launch: taken from the decisions log, where it
-    // is recorded as the existing identity matching the ryanxu.dev domain.
-    // Publishing an address is a one-way door — confirm this is the one Ryan
-    // wants public rather than assuming.
+    // Confirmed by Ryan as the address to publish (2026-08-19).
     email: "ryanxu.dev@gmail.com",
     github: "https://github.com/ryanzhxu",
   },
