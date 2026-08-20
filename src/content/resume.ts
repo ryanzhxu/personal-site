@@ -2,42 +2,64 @@
  * Resume content, held in the repo rather than read from disk at build time.
  *
  * The canonical source is the North America General → Cloud/Backend/Production
- * AI Hybrid variant in Ryan's local resume package. That path is outside this
- * repo and outside any build machine, so a deploy cannot read it — the content
- * has to be copied in and re-copied whenever the resume changes.
+ * AI Hybrid variant of Ryan's resume package. That path sits outside this repo
+ * and outside any build machine, so a deploy cannot read it — content has to be
+ * copied in here, and re-copied whenever the resume changes.
+ *
+ * DELIBERATE OMISSION: the source resume carries a phone number. It is left out
+ * of this file on purpose — Ryan chose to keep it off the public page, where it
+ * would be scraped. Do not add it back. (The downloadable PDF still contains
+ * it; that was a separate, explicit decision.)
  *
  * ─────────────────────────────────────────────────────────────────────────
- * NOT YET TRANSCRIBED — BLOCKED.
- *
- * Reading the canonical file failed with EPERM: macOS withholds access to
- * ~/Documents from this process, so the text could not be copied in. The
- * structure below is real and the page renders from it; the content is
- * missing and must be filled in before launch. `/resume` renders an explicit
- * placeholder while `sections` is empty rather than pretending to be complete.
- *
- * The matching PDF could not be copied into public/resume/ for the same
- * reason, so `site.resume.pdfPath` currently points at a file that is not
- * there. The download link is hidden until it exists.
+ * NOT YET TRANSCRIBED — waiting on the source file.
+ * The shape below is final; only the values are missing. `/resume` renders a
+ * visible placeholder while `resumeExperience` is empty, so the page can never
+ * look finished before the content is really there.
  * ─────────────────────────────────────────────────────────────────────────
  */
 
-export type ResumeEntry = {
+export type ResumeHeader = {
+  name: string;
+  title: string;
+  location: string;
+  email: string;
+  github: string;
+};
+
+export type SkillGroup = {
+  category: string;
+  items: string;
+};
+
+/** One position. An organization can hold several, as a promotion track. */
+export type ResumeRole = {
   role: string;
-  organization: string;
   period: string;
-  location?: string;
   bullets: string[];
 };
 
-export type ResumeSection = {
-  id: string;
-  title: string;
-  entries: ResumeEntry[];
+export type ResumeOrg = {
+  organization: string;
+  location: string;
+  roles: ResumeRole[];
 };
 
-export const resumeSummary: string | null = null;
+export type ResumeEducation = {
+  institution: string;
+  credential: string;
+  year: string;
+};
 
-export const resumeSections: ResumeSection[] = [];
+export const resumeHeader: ResumeHeader | null = null;
 
-/** True once the PDF has actually been copied into public/resume/. */
+export const resumeProfile: string | null = null;
+
+export const resumeSkills: SkillGroup[] = [];
+
+export const resumeExperience: ResumeOrg[] = [];
+
+export const resumeEducation: ResumeEducation[] = [];
+
+/** Flip to true once the PDF actually exists in public/resume/. */
 export const resumePdfAvailable = false;
