@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Signal design direction.
+   Palette contrast was verified against the #100d09 background:
+   #f3f1ea text 17.15:1, #a8a49b muted 7.8:1, #e8703c accent-as-text 6.29:1
+   — all pass WCAG AA (4.5:1). Don't darken these without re-checking. */
+:root {
+  --bg: #100d09;
+  --text: #f3f1ea;
+  --muted: #a8a49b;
+  --muted-dim: #7d7970;
+  --accent: #e8703c;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --surface: rgba(255, 255, 255, 0.02);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-muted: var(--muted);
+  --color-muted-dim: var(--muted-dim);
+  --color-accent: var(--accent);
+  --color-hairline: var(--hairline);
+  --color-surface: var(--surface);
+
+  --font-display: var(--font-space-grotesk);
+  --font-mono: var(--font-ibm-plex-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Deliberately no `scroll-behavior: smooth` here.
+   Lenis writes the scroll position itself every frame, and its docs call for
+   removing native smooth scrolling so the two don't drive the same value.
+   When Lenis is off (reduced motion), the browser's instant jump to an anchor
+   is the behaviour we want anyway. */
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-display), system-ui, sans-serif;
+  /* The hero grid and canvas are full-bleed; guard against a stray child
+     ever producing a horizontal scrollbar on narrow screens. */
+  overflow-x: hidden;
+}
+
+/* Set by the custom cursor only once it has decided to render. Defaulting to
+   the native cursor and opting out post-mount avoids a flash of no-cursor on
+   touch devices and under reduced-motion, where the custom cursor never
+   mounts at all. */
+body[data-custom-cursor="true"],
+body[data-custom-cursor="true"] a,
+body[data-custom-cursor="true"] button {
+  cursor: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: #0b0b0c;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

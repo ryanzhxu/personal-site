@@ -1,0 +1,75 @@
+/**
+ * Every tuned numeric constant for the Signal motion system, in one place.
+ *
+ * These are ported verbatim from the interactive prototype that was reviewed
+ * and approved — they are not defaults to be re-guessed. The cursor, magnetic
+ * buttons, and background canvas all import from here so the same value is
+ * never re-declared (and quietly drifted) in three files.
+ */
+
+/** Two-part cursor: an exact-tracking dot plus a lerped trailing ring. */
+export const CURSOR = {
+  /** Per-frame easing toward the pointer. Lower trails further behind. */
+  ringLerp: 0.15,
+  dotSize: 6,
+  ringSize: 32,
+  /** Ring grows to this over elements marked with data-cursor-hover. */
+  ringHoverSize: 64,
+} as const;
+
+/** Proximity pull on CTAs. */
+export const MAGNETIC = {
+  /** Activation radius = max(width, height) * this. */
+  radiusFactor: 1.6,
+  /** Fraction of the pointer offset the element travels at full strength. */
+  pullFactor: 0.35,
+} as const;
+
+/** Cursor-reactive dot grid. */
+export const DOTS = {
+  gap: 36,
+  baseRadius: 1.1,
+  /** Added to baseRadius at the pointer, tapering to 0 at influenceRadius. */
+  radiusBoost: 1.8,
+  influenceRadius: 180,
+  baseAlpha: 0.08,
+  alphaBoost: 0.5,
+  /** Matches --text (#f3f1ea) as an rgb triple for per-dot alpha. */
+  rgb: "243,241,234",
+} as const;
+
+/** GPS-style scanning sweep, upper right. */
+export const RADAR = {
+  centerXFactor: 0.82,
+  centerYFactor: 0.35,
+  /** maxRadius = min(width, height) * this. */
+  maxRadiusFactor: 0.4,
+  rings: 3,
+  ringAlpha: 0.15,
+  /** Radians per frame. */
+  sweepSpeed: 0.02,
+  /** Angular width of the sweep wedge, in radians. */
+  sweepArc: 0.5,
+  sweepAlpha: 0.12,
+  crosshairAlpha: 0.08,
+} as const;
+
+/** Shared canvas plumbing. */
+export const CANVAS = {
+  /** Retina cap — past 2x the cost is real and the gain is not visible. */
+  maxDevicePixelRatio: 2,
+  /** Pause the rAF loop once this little of the canvas remains on screen. */
+  visibilityThreshold: 0.05,
+  /** Sentinel meaning "pointer is not over the canvas". */
+  pointerOffscreen: -9999,
+} as const;
+
+/** Scroll-triggered entrance. */
+export const REVEAL = {
+  offsetY: 24,
+  duration: 0.6,
+  /** Seconds added per sibling index, for the stagger. */
+  staggerStep: 0.08,
+  /** Fraction visible before firing. */
+  viewportAmount: 0.2,
+} as const;

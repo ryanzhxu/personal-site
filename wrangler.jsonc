@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "personal-site",
+  "compatibility_date": "2026-08-20",
+  // Pure static deploy: no Worker script, just the Next.js static export.
+  // `npm run deploy` builds to ./out and uploads it.
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
