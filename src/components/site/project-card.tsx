@@ -1,14 +1,24 @@
 import Image from "next/image";
 import type { Project } from "@/content/projects";
+import type { Dictionary } from "@/content/i18n";
 
 /** Short label saying what clicking this card will (or won't) do. */
-function availability(project: Project): string {
-  if (project.liveUrl) return "Live · opens in a new tab";
-  return project.private ? "Private · preview only" : "Internal · preview only";
+function availability(project: Project, dict: Dictionary): string {
+  if (project.liveUrl) return dict.work.liveLabel;
+  return project.private ? dict.work.privateLabel : dict.work.internalLabel;
 }
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({
+  project,
+  dict,
+}: {
+  project: Project;
+  dict: Dictionary;
+}) {
   const isLive = Boolean(project.liveUrl);
+  // Falls back to English if a locale is missing a blurb, so a gap shows as
+  // untranslated copy rather than an empty card.
+  const blurb = dict.projects[project.slug];
 
   return (
     <article
@@ -17,26 +27,27 @@ export function ProjectCard({ project }: { project: Project }) {
       }`}
     >
       {/* Stretched link: the whole card is the click target for a live project.
-          An overlay anchor is used rather than wrapping the card in one, because
-          the footer already contains a "Source" link and an anchor cannot be
-          nested inside another anchor. The footer sits above this overlay. */}
+          An overlay anchor is used rather than wrapping the card, because the
+          footer already contains a "Source" link and an anchor cannot nest
+          inside another anchor. The footer sits above this overlay. */}
       {project.liveUrl ? (
         <a
           href={project.liveUrl}
           target="_blank"
           rel="noopener noreferrer"
           data-cursor-hover
-          aria-label={`Open ${project.name} in a new tab`}
+          aria-label={dict.work.openInNewTab(project.name)}
           className="absolute inset-0 z-10 rounded-xl"
         />
       ) : null}
 
       <header className="flex flex-wrap items-baseline justify-between gap-2">
+        {/* Repo names are proper nouns — never translated, always monospace. */}
         <h3 className="font-mono text-base tracking-tight text-foreground">
           {project.name}
         </h3>
-        <span className="font-mono text-[0.7rem] uppercase tracking-wider text-muted-dim">
-          {availability(project)}
+        <span className="text-[0.7rem] uppercase tracking-wider text-muted-dim">
+          {availability(project, dict)}
         </span>
       </header>
 
@@ -44,7 +55,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <div className="overflow-hidden rounded-lg border border-hairline bg-black/20">
           <Image
             src={project.image}
-            alt={`${project.name} interface`}
+            alt={project.name}
             width={1456}
             height={750}
             className="h-full w-full object-cover object-top"
@@ -52,7 +63,7 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
       ) : null}
 
-      <p className="font-mono text-sm leading-relaxed text-muted">{project.blurb}</p>
+      <p className="text-sm leading-relaxed text-muted">{blurb}</p>
 
       <ul className="flex flex-wrap gap-2">
         {project.stack.map((tech) => (
@@ -73,9 +84,9 @@ export function ProjectCard({ project }: { project: Project }) {
             target="_blank"
             rel="noopener noreferrer"
             data-cursor-hover
-            className="inline-flex min-h-11 items-center font-mono text-xs text-muted underline-offset-4 hover:text-foreground hover:underline"
+            className="inline-flex min-h-11 items-center text-xs text-muted underline-offset-4 hover:text-foreground hover:underline"
           >
-            Source ↗
+            {dict.work.source}
           </a>
         ) : null}
       </footer>

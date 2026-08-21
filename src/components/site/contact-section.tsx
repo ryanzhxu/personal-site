@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { site } from "@/content/site";
+import { localePath, type Dictionary } from "@/content/i18n";
 import { Magnetic } from "@/components/motion/magnetic";
 
-export function ContactSection() {
+export function ContactSection({ dict }: { dict: Dictionary }) {
   return (
     <section id="contact" className="scroll-mt-20">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
-        <h2 className="text-3xl tracking-tight sm:text-4xl">Contact</h2>
+        <h2 className="text-3xl tracking-tight sm:text-4xl">{dict.contact.heading}</h2>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Magnetic>
@@ -25,25 +26,25 @@ export function ContactSection() {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor-hover
-              className="inline-flex min-h-11 items-center rounded-full border border-hairline px-6 font-mono text-sm transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex min-h-11 items-center rounded-full border border-hairline px-6 text-sm transition-colors hover:border-accent hover:text-accent"
             >
-              GitHub ↗
+              {dict.contact.github}
             </a>
           </Magnetic>
 
           <Magnetic>
             <Link
-              href="/resume"
+              href={localePath(dict.locale, "/resume/")}
               data-cursor-hover
-              className="inline-flex min-h-11 items-center rounded-full border border-hairline px-6 font-mono text-sm transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex min-h-11 items-center rounded-full border border-hairline px-6 text-sm transition-colors hover:border-accent hover:text-accent"
             >
-              Resume
+              {dict.contact.resume}
             </Link>
           </Magnetic>
         </div>
 
         <p className="mt-12 font-mono text-xs text-muted-dim">
-          © {new Date().getFullYear()} {site.name} · {site.domain}
+          © {new Date().getFullYear()} {dict.displayName} · {site.domain}
         </p>
       </div>
     </section>

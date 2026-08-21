@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import { site } from "@/content/site";
+import { getDictionary } from "@/content/i18n";
 import { Cursor } from "@/components/motion/cursor";
 import { SmoothScrollProvider } from "@/components/motion/smooth-scroll-provider";
 import "./globals.css";
 
 // Signal typography: Space Grotesk for display, IBM Plex Mono for the
-// metadata readouts and card detail lines.
+// metadata readouts and card detail lines. Neither has any CJK coverage.
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
@@ -21,16 +22,23 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+// The Hong Kong CJK faces are deliberately NOT loaded here. Declaring them in
+// the root layout ships their stylesheet — ~520KB of unicode-range slices — on
+// every page, including the English ones, which are the primary version. They
+// are loaded in the Chinese route layouts instead, so the cost is code-split
+// onto the routes that actually need it. See src/app/zh-hk/layout.tsx.
+
+// English is the primary version, so the document language is English and the
+// Chinese routes declare their own language on the subtree they own.
+const en = getDictionary("en");
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: site.title,
-    template: `%s — ${site.name}`,
-  },
-  description: site.description,
+  title: { default: en.meta.title, template: `%s — ${site.name}` },
+  description: en.meta.description,
   openGraph: {
-    title: site.title,
-    description: site.description,
+    title: en.meta.title,
+    description: en.meta.description,
     url: site.url,
     siteName: site.name,
     type: "website",
