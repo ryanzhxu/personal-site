@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { hkFontClass } from "@/components/site/cjk-fonts";
+import { hkFontClass } from "@/components/site/hk-fonts";
 
 /** Scopes the Hong Kong CJK faces to this locale, keeping them off /. */
 export default function HongKongLayout({ children }: { children: ReactNode }) {
