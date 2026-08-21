@@ -3,12 +3,13 @@
 # These live here rather than in next.config.ts because `output: "export"`
 # produces plain files with no server to run a headers() function.
 #
-# frame-src allows exactly one origin: the finance-monorepo deployment that
-# the work section embeds on click. Nothing else may be framed.
+# No frame-src allowance: the site no longer embeds anything in an iframe.
+# Project cards open the live app in a new tab instead. If an embed or a video
+# host is ever reintroduced, this policy has to grant that origin explicitly.
 /*
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; frame-src https://finance-web-ui.pages.dev; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'

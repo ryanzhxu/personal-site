@@ -3,18 +3,27 @@
  *
  * How each one is allowed to be presented was decided deliberately, per
  * project, on privacy grounds — see `presentation` below. Do not "upgrade" a
- * project from `demo` to `embed` for visual consistency; the four private
+ * project from `demo` to `link` for visual consistency; the four private
  * tools touch real personal data, real billing, or a real third-party OAuth
  * account, and that is the whole reason they are demo-only.
  */
 
 export type Presentation =
-  /** Safe to iframe on click. Public, no personal data behind it. */
-  | "embed"
-  /** Public and linkable, but must not be embedded as "try it". */
+  /** Public and safe to send a visitor to. The card opens it in a new tab. */
   | "link"
-  /** Never live. Screenshot or clip only. */
+  /** Never live. Screenshot or clip only, no link anywhere on the card. */
   | "demo";
+
+/**
+ * Note on a decision this type used to encode: `finance-monorepo` was
+ * originally embedded live in an iframe, and `badminton-scheduler` was
+ * explicitly barred from that because its deployment holds a real group's real
+ * schedule — an embedded "try it" would have let a stranger edit live data.
+ *
+ * Nothing is embedded any more (cards open in a new tab instead), so the
+ * distinction no longer needs a separate value. The safety reasoning still
+ * stands and is why the four private tools remain `demo` with no URL at all.
+ */
 
 export type Project = {
   slug: string;
@@ -39,7 +48,7 @@ export const projects: Project[] = [
     blurb:
       "Market analysis console: an analyst and screener service behind a Cloudflare Worker API, with a deployed React frontend for research and service health.",
     stack: ["Python", "React", "Cloudflare Workers"],
-    presentation: "embed",
+    presentation: "link",
     liveUrl: "https://finance-web-ui.pages.dev",
     repoUrl: `${GITHUB}/finance-monorepo`,
     image: "/projects/finance-monorepo-homepage.png",
