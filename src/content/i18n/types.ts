@@ -58,4 +58,6 @@ export type Dictionary = {
   projects: Record<string, string>;
 
   switcher: { label: string };
+  /** Accessible label for the light/dark toggle. */
+  themeToggle: string;
 };

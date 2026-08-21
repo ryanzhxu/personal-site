@@ -102,4 +102,5 @@ export const en: Dictionary = {
   },
 
   switcher: { label: "Language" },
+  themeToggle: "Switch between light and dark",
 };

@@ -89,7 +89,7 @@ export function ResumeView({ dict }: { dict: Dictionary }) {
                     href={site.resume.pdfPath}
                     download
                     data-cursor-hover
-                    className="inline-flex min-h-11 items-center rounded-full bg-accent px-6 text-sm text-[#0b0b0c] transition-opacity hover:opacity-90"
+                    className="inline-flex min-h-11 items-center rounded-full bg-accent px-6 text-sm text-accent-ink transition-opacity hover:opacity-90"
                   >
                     {dict.resume.downloadPdf}
                   </a>

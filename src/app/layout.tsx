@@ -51,6 +51,21 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="en"
       className={`${spaceGrotesk.variable} ${ibmPlexMono.variable} antialiased`}
     >
+      <head>
+        {/*
+          Runs before first paint, so a visitor who chose light never sees a
+          frame of dark (or the reverse). It must be inline and synchronous:
+          this is a static export, so there is no server to read the preference
+          and no way to stamp the attribute during render. Wrapped in try/catch
+          because localStorage throws in some private-browsing modes, and a
+          throw here would block the whole document.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("ryanxu-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}})()`,
+          }}
+        />
+      </head>
       <body className="min-h-screen bg-background text-foreground">
         <SmoothScrollProvider />
         <Cursor />

@@ -123,4 +123,5 @@ export const zhCN: Dictionary = {
   },
 
   switcher: { label: "语言" },
+  themeToggle: "切换浅色／深色",
 };

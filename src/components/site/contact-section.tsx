@@ -14,7 +14,7 @@ export function ContactSection({ dict }: { dict: Dictionary }) {
             <a
               href={`mailto:${site.contact.email}`}
               data-cursor-hover
-              className="inline-flex min-h-11 items-center rounded-full bg-accent px-6 font-mono text-sm text-[#0b0b0c] transition-opacity hover:opacity-90"
+              className="inline-flex min-h-11 items-center rounded-full bg-accent px-6 font-mono text-sm text-accent-ink transition-opacity hover:opacity-90"
             >
               {site.contact.email}
             </a>

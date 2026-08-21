@@ -56,7 +56,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
             <Link
               href={`${localePath(dict.locale, "/")}#work`}
               data-cursor-hover
-              className="inline-flex min-h-11 items-center rounded-full bg-accent px-6 text-sm font-medium text-[#0b0b0c] transition-opacity hover:opacity-90"
+              className="inline-flex min-h-11 items-center rounded-full bg-accent px-6 text-sm font-medium text-accent-ink transition-opacity hover:opacity-90"
             >
               {dict.hero.viewProjects}
             </Link>

@@ -116,4 +116,5 @@ export const zhHK: Dictionary = {
   },
 
   switcher: { label: "語言" },
+  themeToggle: "切換淺色／深色",
 };

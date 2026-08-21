@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site } from "@/content/site";
 import { localePath, type Dictionary } from "@/content/i18n";
 import { LocaleSwitcher } from "./locale-switcher";
+import { ThemeToggle } from "./theme-toggle";
 
 /**
  * Sticky nav.
@@ -57,6 +58,8 @@ export function Header({ dict, path }: { dict: Dictionary; path: string }) {
             path={path}
             label={dict.switcher.label}
           />
+
+          <ThemeToggle label={dict.themeToggle} />
         </div>
       </nav>
     </header>

@@ -39,8 +39,13 @@ export const DOTS = {
   influenceRadius: 180,
   baseAlpha: 0.08,
   alphaBoost: 0.5,
-  /** Matches --text (#f3f1ea) as an rgb triple for per-dot alpha. */
-  rgb: "243,241,234",
+  /**
+   * Fallback only. The live value is read from the --dot-rgb CSS custom
+   * property so the grid follows the theme — light dots on the dark ground,
+   * dark dots on the light one. A hardcoded light triple is invisible on a
+   * light background.
+   */
+  fallbackRgb: "243, 241, 234",
 } as const;
 
 /** GPS-style scanning sweep, upper right. */

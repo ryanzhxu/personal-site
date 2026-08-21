@@ -1,17 +1,63 @@
 @import "tailwindcss";
 
-/* Signal design direction.
-   Palette contrast was verified against the #100d09 background:
-   #f3f1ea text 17.15:1, #a8a49b muted 7.8:1, #e8703c accent-as-text 6.29:1
-   — all pass WCAG AA (4.5:1). Don't darken these without re-checking. */
+/* Signal design direction, dark-first — the identity was designed on the warm
+   near-black ground and that stays the default.
+
+   Every value below was measured, not eyeballed. Dark ground #100d09:
+     text #f3f1ea 17.15:1 · muted #a8a49b 7.80:1 · muted-dim #847f75 4.87:1
+     accent #e8703c 6.29:1 · #0b0b0c on accent 6.38:1
+   Light ground #f7f4ee:
+     text #221f1a 14.96:1 · muted #5c554a 6.70:1 · muted-dim #6e6659 5.16:1
+     accent #a63710 6.02:1 · #f7f4ee on accent 6.02:1
+   All pass WCAG AA (4.5:1). Re-measure before changing any of them.
+
+   The accent differs per theme and must: #e8703c on white is only 2.81:1 and
+   fails outright, so light mode uses a darker burnt orange rather than the
+   same token. --accent-ink is whatever text sits on an accent fill. */
 :root {
   --bg: #100d09;
   --text: #f3f1ea;
   --muted: #a8a49b;
-  --muted-dim: #7d7970;
+  --muted-dim: #847f75;
   --accent: #e8703c;
+  --accent-ink: #0b0b0c;
   --hairline: rgba(255, 255, 255, 0.08);
   --surface: rgba(255, 255, 255, 0.02);
+  /* Read by the background canvas so the dot grid follows the theme. */
+  --dot-rgb: 243, 241, 234;
+  color-scheme: dark;
+}
+
+/* Light tokens. Defined twice on purpose: once for a visitor whose OS asks for
+   light and who has made no explicit choice, and once for an explicit choice —
+   so the toggle wins in both directions. Only tokens are redefined; no
+   component styles live inside these blocks. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f7f4ee;
+    --text: #221f1a;
+    --muted: #5c554a;
+    --muted-dim: #6e6659;
+    --accent: #a63710;
+    --accent-ink: #f7f4ee;
+    --hairline: rgba(24, 20, 14, 0.14);
+    --surface: rgba(24, 20, 14, 0.025);
+    --dot-rgb: 34, 31, 26;
+    color-scheme: light;
+  }
+}
+
+:root[data-theme="light"] {
+  --bg: #f7f4ee;
+  --text: #221f1a;
+  --muted: #5c554a;
+  --muted-dim: #6e6659;
+  --accent: #a63710;
+  --accent-ink: #f7f4ee;
+  --hairline: rgba(24, 20, 14, 0.14);
+  --surface: rgba(24, 20, 14, 0.025);
+  --dot-rgb: 34, 31, 26;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -22,6 +68,7 @@
   --color-accent: var(--accent);
   --color-hairline: var(--hairline);
   --color-surface: var(--surface);
+  --color-accent-ink: var(--accent-ink);
 
   --font-display: var(--font-space-grotesk);
   --font-mono: var(--font-ibm-plex-mono);

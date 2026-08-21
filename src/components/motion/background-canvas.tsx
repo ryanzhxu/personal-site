@@ -20,8 +20,9 @@ function drawDots(
   h: number,
   mx: number,
   my: number,
+  rgb: string,
 ) {
-  const { gap, baseRadius, radiusBoost, influenceRadius, baseAlpha, alphaBoost, rgb } =
+  const { gap, baseRadius, radiusBoost, influenceRadius, baseAlpha, alphaBoost } =
     DOTS;
   for (let x = gap / 2; x < w; x += gap) {
     for (let y = gap / 2; y < h; y += gap) {
@@ -29,7 +30,7 @@ function drawDots(
       const boost = Math.max(0, 1 - d / influenceRadius);
       ctx.beginPath();
       ctx.arc(x, y, baseRadius + boost * radiusBoost, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${rgb},${baseAlpha + boost * alphaBoost})`;
+      ctx.fillStyle = `rgba(${rgb}, ${baseAlpha + boost * alphaBoost})`;
       ctx.fill();
     }
   }
@@ -105,10 +106,18 @@ export function BackgroundCanvas({ className }: { className?: string }) {
     let mx = CANVAS.pointerOffscreen;
     let my = CANVAS.pointerOffscreen;
 
-    // Read the accent from CSS rather than hardcoding it, so retheming the
-    // palette retints the canvas automatically.
-    const accent =
-      getComputedStyle(host).getPropertyValue("--accent").trim() || "#e8703c";
+    // Colours come from CSS, never hardcoded, and are re-read on every theme
+    // change rather than once: both the accent and the dot colour differ
+    // between light and dark, and a fixed light dot triple would be invisible
+    // on the light ground.
+    let accent = "#e8703c";
+    let dotRgb: string = DOTS.fallbackRgb;
+    const readTheme = () => {
+      const style = getComputedStyle(host);
+      accent = style.getPropertyValue("--accent").trim() || accent;
+      dotRgb = style.getPropertyValue("--dot-rgb").trim() || DOTS.fallbackRgb;
+    };
+    readTheme();
 
     const resize = () => {
       const rect = host.getBoundingClientRect();
@@ -122,7 +131,7 @@ export function BackgroundCanvas({ className }: { className?: string }) {
 
     const paint = () => {
       ctx.clearRect(0, 0, width, height);
-      drawDots(ctx, width, height, mx, my);
+      drawDots(ctx, width, height, mx, my, dotRgb);
       drawRadar(ctx, width, height, t, accent);
     };
 
@@ -144,6 +153,16 @@ export function BackgroundCanvas({ className }: { className?: string }) {
     };
 
     resize();
+
+    // The toggle flips data-theme on <html>; repaint so the canvas follows.
+    const themeObserver = new MutationObserver(() => {
+      readTheme();
+      if (!active || reduceMotion) paint();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
 
     // Redraw on container resize, not just window resize — the hero's height
     // changes with its own content reflow, which a window listener misses.
@@ -180,6 +199,7 @@ export function BackgroundCanvas({ className }: { className?: string }) {
       if (raf !== null) cancelAnimationFrame(raf);
       resizeObserver.disconnect();
       visibility.disconnect();
+      themeObserver.disconnect();
       host.removeEventListener("pointermove", onPointerMove);
       host.removeEventListener("pointerleave", onPointerLeave);
     };
