@@ -91,6 +91,7 @@ export const projects: Project[] = [
     liveUrl: "https://playorbit.pages.dev/",
     repoUrl: `${GITHUB}/orbit`,
     image: "/projects/orbit-homepage.png",
+    clip: "/projects/orbit.mp4",
     private: false,
   },
   {
