@@ -1,26 +1,30 @@
-import { Chiron_Sung_HK, Chiron_Hei_HK } from "next/font/google";
+import localFont from "next/font/local";
 
 /**
  * Hong Kong Traditional faces — HK glyph forms and HKSCS coverage, which is
  * what makes type read as Hong Kong rather than as Taiwan.
  *
- * Kept in its own module, separate from the Simplified pair. next/font emits
- * a large unicode-range stylesheet per family, and anything sharing a module
- * ends up in the same chunk — so combining the two pairs made each Chinese
- * page download both.
+ * Self-hosted subsets, not next/font/google. Google's CJK delivery slices the
+ * full ~20,000-character font across ~240 files (~42MB in the build) plus
+ * ~500KB of @font-face CSS per pair. These subsets carry only the characters
+ * the dictionaries actually use.
+ *
+ * Regenerate with `npm run fonts:subset` after changing any Chinese copy, or
+ * new characters will render as blank boxes. `npm run fonts:check` verifies
+ * coverage.
  */
-const sung = Chiron_Sung_HK({
+const chironSungHK = localFont({
+  src: "../../fonts/chiron-sung-hk-subset.woff2",
   variable: "--font-cjk-serif",
-  subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: "400 700",
   display: "swap",
 });
 
-const hei = Chiron_Hei_HK({
+const chironHeiHK = localFont({
+  src: "../../fonts/chiron-hei-hk-subset.woff2",
   variable: "--font-cjk-sans",
-  subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: "400 700",
   display: "swap",
 });
 
-export const hkFontClass = `${sung.variable} ${hei.variable}`;
+export const hkFontClass = `${chironSungHK.variable} ${chironHeiHK.variable}`;

@@ -34,3 +34,6 @@ next-env.d.ts
 
 # temporary landing spot for resume source files (not site content)
 /resume-dropbox/
+
+# downloaded source fonts for subsetting (~120MB, not committed)
+/.font-sources/

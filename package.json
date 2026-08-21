@@ -8,7 +8,9 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "preview": "npm run build && wrangler dev",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "fonts:subset": "python3 scripts/subset-cjk-fonts.py --source-dir ${CJK_FONT_SRC:-./.font-sources}",
+    "fonts:check": "python3 scripts/check-cjk-coverage.py"
   },
   "dependencies": {
     "clsx": "^2.1.1",

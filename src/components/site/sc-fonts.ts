@@ -1,4 +1,4 @@
-import { Noto_Serif_SC, Noto_Sans_SC } from "next/font/google";
+import localFont from "next/font/local";
 
 /**
  * Mainland Simplified faces — GB glyph forms.
@@ -7,20 +7,26 @@ import { Noto_Serif_SC, Noto_Sans_SC } from "next/font/google";
  * characters differently, so setting Simplified in a HK face is the same
  * category of error as setting Hong Kong copy in a Taiwan face.
  *
- * Separate module from the HK pair so each locale downloads only its own.
+ * Self-hosted subsets — see hk-fonts.ts for why, and regenerate with
+ * `npm run fonts:subset` after changing Chinese copy.
+ *
+ * The const names matter: next/font/local names the CSS font-family after the
+ * variable it is assigned to. Naming these `serif` and `sans` produced families
+ * literally called "serif" and "sans", which collide with the CSS generic
+ * keywords and made the declaration ambiguous.
  */
-const serif = Noto_Serif_SC({
+const notoSerifSC = localFont({
+  src: "../../fonts/noto-serif-sc-subset.woff2",
   variable: "--font-cjk-serif",
-  subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: "400 700",
   display: "swap",
 });
 
-const sans = Noto_Sans_SC({
+const notoSansSC = localFont({
+  src: "../../fonts/noto-sans-sc-subset.woff2",
   variable: "--font-cjk-sans",
-  subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: "400 700",
   display: "swap",
 });
 
-export const scFontClass = `${serif.variable} ${sans.variable}`;
+export const scFontClass = `${notoSerifSC.variable} ${notoSansSC.variable}`;
