@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { CLIP } from "@/lib/motion-constants";
 import { useMotionPreference } from "@/components/motion/use-motion-preference";
@@ -10,7 +10,7 @@ import { useMotionPreference } from "@/components/motion/use-motion-preference";
  *
  * The still is always rendered and is what search engines and print see. The
  * video element is only created once a hover has actually persisted, so a
- * pointer sweeping across the grid never triggers eight downloads.
+ * pointer sweeping across the grid never triggers a row of downloads.
  *
  * Falls back to the still, permanently, when:
  *   - the project has no clip
@@ -27,6 +27,7 @@ export function ProjectPreview({
   image?: string;
   clip?: string;
 }) {
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [armed, setArmed] = useState(false);
@@ -39,35 +40,58 @@ export function ProjectPreview({
     preference.finePointer &&
     !preference.reduceMotion;
 
-  const onEnter = () => {
+  useEffect(() => {
     if (!canPreview) return;
-    // Hover intent: a pointer crossing the card on its way elsewhere should
-    // not start a download.
-    timer.current = setTimeout(() => {
-      setArmed(true);
-      // The element may not exist yet on the first hover; the autoPlay
-      // attribute covers that case, and this covers every later hover.
-      videoRef.current?.play().then(() => setPlaying(true)).catch(() => {});
-    }, CLIP.hoverIntentMs);
-  };
+    const root = rootRef.current;
+    if (!root) return;
 
-  const onLeave = () => {
-    if (timer.current) {
-      clearTimeout(timer.current);
-      timer.current = null;
-    }
-    const video = videoRef.current;
-    if (video) {
-      video.pause();
-      video.currentTime = 0;
-    }
-    setPlaying(false);
-  };
+    // Listen on the whole card, not on this box.
+    //
+    // A live project card lays a stretched link across itself — an anchor at
+    // `absolute inset-0 z-10` — so that clicking anywhere opens the app. That
+    // anchor sits ON TOP of this element, which means a real pointer never
+    // enters this subtree and a handler bound here never fires. The anchor is
+    // a descendant of the card, so binding to the card catches it.
+    const card = root.closest("article") ?? root;
+
+    const onEnter = () => {
+      timer.current = setTimeout(() => {
+        setArmed(true);
+        videoRef.current
+          ?.play()
+          .then(() => setPlaying(true))
+          .catch(() => {});
+      }, CLIP.hoverIntentMs);
+    };
+
+    const onLeave = () => {
+      if (timer.current) {
+        clearTimeout(timer.current);
+        timer.current = null;
+      }
+      const video = videoRef.current;
+      if (video) {
+        video.pause();
+        video.currentTime = 0;
+      }
+      setPlaying(false);
+    };
+
+    // pointerenter/pointerleave do not bubble, but they do fire for the
+    // element when the pointer moves into or out of any of its descendants —
+    // which is precisely the behaviour wanted here.
+    card.addEventListener("pointerenter", onEnter);
+    card.addEventListener("pointerleave", onLeave);
+    return () => {
+      card.removeEventListener("pointerenter", onEnter);
+      card.removeEventListener("pointerleave", onLeave);
+      if (timer.current) clearTimeout(timer.current);
+    };
+  }, [canPreview]);
 
   return (
     <div
-      onPointerEnter={onEnter}
-      onPointerLeave={onLeave}
+      ref={rootRef}
       // Fixed 16:9 so the still and the clip occupy exactly the same box.
       // Without it, swapping a 1.94:1 screenshot for a 16:9 video shifts the
       // card layout the moment a preview starts.
