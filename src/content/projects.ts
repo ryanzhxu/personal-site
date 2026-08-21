@@ -89,7 +89,9 @@ export const projects: Project[] = [
     // make no outbound network calls at all. That is what makes it the one
     // project safe to embed live, if an embed is ever reintroduced.
     liveUrl: "https://playorbit.pages.dev/",
-    repoUrl: `${GITHUB}/orbit`,
+    // No repoUrl: ryanzhxu/orbit does not exist on GitHub yet — Orbit is still
+    // local-only. Pointing at it produced a 404 behind the card's "Source"
+    // link. Restore this line once the repo is pushed.
     image: "/projects/orbit-homepage.png",
     clip: "/projects/orbit.mp4",
     private: false,
