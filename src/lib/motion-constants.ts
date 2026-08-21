@@ -7,14 +7,19 @@
  * never re-declared (and quietly drifted) in three files.
  */
 
-/** Two-part cursor: an exact-tracking dot plus a lerped trailing ring. */
+/**
+ * Two-part cursor: an exact-tracking dot, plus a ring that trails the pointer
+ * and snaps onto interactive elements.
+ */
 export const CURSOR = {
-  /** Per-frame easing toward the pointer. Lower trails further behind. */
+  /** Per-frame easing toward the pointer while free. Lower trails further. */
   ringLerp: 0.15,
+  /** Faster easing while locked, so the snap reads as decisive, not floaty. */
+  snapLerp: 0.3,
   dotSize: 6,
-  ringSize: 32,
-  /** Ring grows to this over elements marked with data-cursor-hover. */
-  ringHoverSize: 64,
+  ringSize: 34,
+  /** Breathing room added around a snapped element's bounds, in px. */
+  snapPadding: 8,
 } as const;
 
 /** Proximity pull on CTAs. */

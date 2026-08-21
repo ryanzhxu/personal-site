@@ -31,6 +31,21 @@
   box-sizing: border-box;
 }
 
+/* Fluid root size — the "Comfortable" scale, applied responsively.
+   Everything on the page is sized in rem (Tailwind's spacing included), so
+   moving the root moves type and rhythm together and proportions hold.
+
+   Deliberately continuous rather than stepped at breakpoints: a fixed bump
+   validated at one laptop width is wrong at every other width. This grows
+   smoothly from 16px on a 360px phone to 18px (+12.5%) from ~720px upward,
+   and stops there so large monitors don't get absurd text.
+
+   Stated in px, not rem: a rem inside the html font-size rule resolves against
+   the initial 16px, which reads as self-referential and invites mistakes. */
+html {
+  font-size: clamp(16px, 14.4px + 0.5vw, 18px);
+}
+
 /* Deliberately no `scroll-behavior: smooth` here.
    Lenis writes the scroll position itself every frame, and its docs call for
    removing native smooth scrolling so the two don't drive the same value.

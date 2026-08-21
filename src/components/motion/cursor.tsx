@@ -5,22 +5,23 @@ import { CURSOR } from "@/lib/motion-constants";
 import { useMotionPreference } from "./use-motion-preference";
 
 /**
- * Two-part cursor: a dot that tracks the pointer exactly, and a larger ring
- * that trails it with eased motion. Both use `mix-blend-mode: difference` so
- * they stay visible over any background.
+ * Snap-to-target cursor: a dot that tracks the pointer exactly, plus a ring
+ * that trails it and then locks onto whatever is clickable, taking that
+ * element's exact size and corner radius.
  *
  * Renders nothing at all on touch devices or under reduced motion, leaving the
- * native cursor alone. That decision is made before the first paint rather
- * than by hiding something after mount, so there's no flash.
+ * native cursor alone. That is decided before first paint rather than by
+ * hiding something afterwards, so there is no flash.
  *
- * Positions are written straight to the DOM via transforms. Routing pointer
- * movement through React state would re-render the tree on every frame.
+ * Positions are written straight to the DOM. Routing pointer movement through
+ * React state would re-render the tree every frame.
  */
 export function Cursor() {
   const dotRef = useRef<HTMLDivElement | null>(null);
   const ringRef = useRef<HTMLDivElement | null>(null);
   const preference = useMotionPreference();
-  const enabled = preference !== null && preference.finePointer && !preference.reduceMotion;
+  const enabled =
+    preference !== null && preference.finePointer && !preference.reduceMotion;
 
   useEffect(() => {
     if (!enabled) return;
@@ -34,15 +35,16 @@ export function Cursor() {
     let pointerY = 0;
     let ringX = 0;
     let ringY = 0;
-    let raf = 0;
     let seen = false;
+    let locked: Element | null = null;
+    let raf = 0;
 
     const onPointerMove = (e: PointerEvent) => {
       pointerX = e.clientX;
       pointerY = e.clientY;
       if (!seen) {
-        // Start the ring at the pointer instead of letting it fly in from the
-        // top-left corner on the first movement.
+        // Start the ring at the pointer rather than letting it fly in from the
+        // top-left corner on first movement.
         seen = true;
         ringX = pointerX;
         ringY = pointerY;
@@ -55,26 +57,42 @@ export function Cursor() {
     // Opt in per element via data-cursor-hover, rather than blanket-matching
     // every anchor and button on the page.
     const onPointerOver = (e: PointerEvent) => {
-      const target = e.target as Element | null;
-      if (target?.closest?.("[data-cursor-hover]")) {
-        ring.style.width = `${CURSOR.ringHoverSize}px`;
-        ring.style.height = `${CURSOR.ringHoverSize}px`;
-        ring.style.background = "rgba(255,255,255,.12)";
-      }
+      const target = (e.target as Element | null)?.closest?.("[data-cursor-hover]");
+      if (target) locked = target;
     };
 
     const onPointerOut = (e: PointerEvent) => {
-      const target = e.target as Element | null;
-      if (target?.closest?.("[data-cursor-hover]")) {
-        ring.style.width = `${CURSOR.ringSize}px`;
-        ring.style.height = `${CURSOR.ringSize}px`;
-        ring.style.background = "transparent";
-      }
+      const target = (e.target as Element | null)?.closest?.("[data-cursor-hover]");
+      if (target && target === locked) locked = null;
     };
 
     const loop = () => {
-      ringX += (pointerX - ringX) * CURSOR.ringLerp;
-      ringY += (pointerY - ringY) * CURSOR.ringLerp;
+      if (locked) {
+        // Re-read the rect every frame: the element moves under smooth scroll,
+        // and magnetic CTAs physically shift toward the pointer.
+        const rect = locked.getBoundingClientRect();
+
+        if (rect.width === 0 && rect.height === 0) {
+          // Element was removed or hidden while locked; fall back to free.
+          locked = null;
+        } else {
+          const pad = CURSOR.snapPadding;
+          ringX += (rect.left + rect.width / 2 - ringX) * CURSOR.snapLerp;
+          ringY += (rect.top + rect.height / 2 - ringY) * CURSOR.snapLerp;
+          ring.style.width = `${rect.width + pad}px`;
+          ring.style.height = `${rect.height + pad}px`;
+          ring.style.borderRadius = getComputedStyle(locked).borderRadius;
+        }
+      }
+
+      if (!locked) {
+        ringX += (pointerX - ringX) * CURSOR.ringLerp;
+        ringY += (pointerY - ringY) * CURSOR.ringLerp;
+        ring.style.width = `${CURSOR.ringSize}px`;
+        ring.style.height = `${CURSOR.ringSize}px`;
+        ring.style.borderRadius = "9999px";
+      }
+
       ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
       raf = requestAnimationFrame(loop);
     };
@@ -95,42 +113,48 @@ export function Cursor() {
 
   if (!enabled) return null;
 
-  const shared: React.CSSProperties = {
-    position: "fixed",
-    top: 0,
-    left: 0,
-    borderRadius: "9999px",
-    pointerEvents: "none",
-    zIndex: 200,
-    mixBlendMode: "difference",
-    willChange: "transform",
-    // Hidden until the pointer first reports a position.
-    opacity: 0,
-  };
-
   return (
     <>
       <div
         ref={dotRef}
         aria-hidden="true"
         style={{
-          ...shared,
+          position: "fixed",
+          top: 0,
+          left: 0,
           width: CURSOR.dotSize,
           height: CURSOR.dotSize,
+          borderRadius: "9999px",
           background: "#fff",
+          mixBlendMode: "difference",
+          pointerEvents: "none",
+          zIndex: 200,
+          willChange: "transform",
+          opacity: 0,
         }}
       />
       <div
         ref={ringRef}
         aria-hidden="true"
         style={{
-          ...shared,
+          position: "fixed",
+          top: 0,
+          left: 0,
           width: CURSOR.ringSize,
           height: CURSOR.ringSize,
-          border: "1px solid #fff",
-          background: "transparent",
+          borderRadius: "9999px",
+          // Accent rather than blend-difference: the snap reads as an
+          // instrument locking on, and the outline needs to stay one colour as
+          // it stretches across a card.
+          border: "1px solid var(--accent)",
+          pointerEvents: "none",
+          zIndex: 200,
+          willChange: "transform, width, height",
+          opacity: 0,
+          // Size and radius ease; position is driven per-frame by the loop, so
+          // it must not be transitioned or it lags behind scrolling elements.
           transition:
-            "width .25s cubic-bezier(.16,1,.3,1), height .25s cubic-bezier(.16,1,.3,1), opacity .25s ease, background .25s ease",
+            "width .2s cubic-bezier(.16,1,.3,1), height .2s cubic-bezier(.16,1,.3,1), border-radius .2s ease, opacity .25s ease",
         }}
       />
     </>
