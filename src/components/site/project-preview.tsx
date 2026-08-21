@@ -68,7 +68,10 @@ export function ProjectPreview({
     <div
       onPointerEnter={onEnter}
       onPointerLeave={onLeave}
-      className="relative overflow-hidden rounded-lg border border-hairline bg-black/20"
+      // Fixed 16:9 so the still and the clip occupy exactly the same box.
+      // Without it, swapping a 1.94:1 screenshot for a 16:9 video shifts the
+      // card layout the moment a preview starts.
+      className="relative aspect-video overflow-hidden rounded-lg border border-hairline bg-black/20"
     >
       {image ? (
         <Image
