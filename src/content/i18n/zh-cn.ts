@@ -52,7 +52,7 @@ export const zhCN: Dictionary = {
 
   work: {
     heading: "项目",
-    intro: "七个项目。已上线的会在新标签页打开；其余仅提供预览，取决于各自涉及什么。",
+    intro: "八个项目。已上线的会在新标签页打开；其余仅提供预览，取决于各自涉及什么。",
     liveLabel: "已上线 · 在新标签页打开",
     privateLabel: "私有项目 · 仅供预览",
     internalLabel: "内部工具 · 仅供预览",
@@ -108,6 +108,8 @@ export const zhCN: Dictionary = {
       "市场分析控制台：analyst 与 screener 服务构建在 Cloudflare Worker API 之上，配合已部署的 React 前端，用于研究与服务健康监控。",
     "badminton-scheduler":
       "为固定羽毛球小组设计的轮换调度工具：平衡场地、球员与队伍冲突规则，然后生成并跟踪每周赛程。",
+    "orbit":
+      "集合八个浏览器小游戏与工具的 hub — 每日谜题、测验与计算器。无 build step、无后端、无需账户、无需下载：打开即玩。",
     "ai-learning-inbox":
       "持续收集 AI 相关帖子，将每条转化为简短摘要及「为何重要」注释，让 feed 变成可回顾的阅读列表。",
     "career-intel":

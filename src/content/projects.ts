@@ -1,5 +1,5 @@
 /**
- * The 7 confirmed projects.
+ * The 8 confirmed projects.
  *
  * How each one is allowed to be presented was decided deliberately, per
  * project, on privacy grounds — see `presentation` below. Do not "upgrade" a
@@ -70,6 +70,20 @@ export const projects: Project[] = [
     liveUrl: "https://trulioo-badminton.onrender.com/",
     repoUrl: `${GITHUB}/badminton-scheduler`,
     image: "/projects/badminton-scheduler-homepage.png",
+    private: false,
+  },
+  {
+    slug: "orbit",
+    name: "orbit",
+    blurb: "",
+    stack: ["Vanilla JS", "PWA", "Cloudflare Pages"],
+    presentation: "link",
+    // Pure client-side: no build step, no backend, no API keys, and verified to
+    // make no outbound network calls at all. That is what makes it the one
+    // project safe to embed live, if an embed is ever reintroduced.
+    liveUrl: "https://playorbit.pages.dev/",
+    repoUrl: `${GITHUB}/orbit`,
+    image: "/projects/orbit-homepage.png",
     private: false,
   },
   {

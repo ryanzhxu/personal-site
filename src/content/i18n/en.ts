@@ -31,7 +31,7 @@ export const en: Dictionary = {
   work: {
     heading: "Work",
     intro:
-      "Seven projects. The live ones open in a new tab; the rest show a preview, depending on what each one touches.",
+      "Eight projects. The live ones open in a new tab; the rest show a preview, depending on what each one touches.",
     liveLabel: "Live · opens in a new tab",
     privateLabel: "Private · preview only",
     internalLabel: "Internal · preview only",
@@ -87,6 +87,8 @@ export const en: Dictionary = {
       "Market analysis console: an analyst and screener service behind a Cloudflare Worker API, with a deployed React frontend for research and service health.",
     "badminton-scheduler":
       "Rotation scheduler for a recurring badminton group: balances courts, players, and team-conflict rules, then generates and tracks each week's matches.",
+    "orbit":
+      "A hub of eight browser games and tools — daily puzzles, quizzes, and calculators. No build step, no backend, no account, no downloads: open it and it runs.",
     "ai-learning-inbox":
       "Captures AI-related posts as they appear and turns each one into a short summary plus a why-it-matters note, so a feed becomes a reviewable reading queue.",
     "career-intel":

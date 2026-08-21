@@ -44,7 +44,7 @@ export const zhHK: Dictionary = {
 
   work: {
     heading: "作品",
-    intro: "七個項目。已上線的會在新分頁開啟；其餘只提供預覽，視乎各自涉及甚麼。",
+    intro: "八個項目。已上線的會在新分頁開啟；其餘只提供預覽，視乎各自涉及甚麼。",
     liveLabel: "已上線 · 於新分頁開啟",
     privateLabel: "私人項目 · 只供預覽",
     internalLabel: "內部工具 · 只供預覽",
@@ -101,6 +101,8 @@ export const zhHK: Dictionary = {
       "市場分析主控台：analyst 及 screener 服務建於 Cloudflare Worker API 之上，配合已部署的 React 前端，用於研究與服務健康監察。",
     "badminton-scheduler":
       "為恆常羽毛球組別而設的輪換排程工具：平衡場地、球員與隊伍衝突規則，然後生成並追蹤每週賽程。",
+    "orbit":
+      "集合八個瀏覽器小遊戲與工具的 hub — 每日謎題、測驗與計算機。無 build step、無後端、無需帳戶、無需下載：打開即玩。",
     "ai-learning-inbox":
       "持續收集 AI 相關貼文，將每則轉化為簡短摘要及「為何重要」註解，令 feed 變成可回顧的閱讀清單。",
     "career-intel":

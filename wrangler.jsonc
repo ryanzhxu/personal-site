@@ -7,5 +7,14 @@
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page"
-  }
+  },
+  // Apex only. www is deliberately not bound: a second hostname serving the
+  // same pages splits the site across two origins for no gain, and every
+  // canonical URL in the metadata already points at the apex.
+  "routes": [
+    {
+      "pattern": "ryanxu.dev",
+      "custom_domain": true
+    }
+  ]
 }
