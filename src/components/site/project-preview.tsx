@@ -1,0 +1,105 @@
+"use client";
+
+import { useRef, useState } from "react";
+import Image from "next/image";
+import { CLIP } from "@/lib/motion-constants";
+import { useMotionPreference } from "@/components/motion/use-motion-preference";
+
+/**
+ * Project thumbnail that plays a short muted clip on hover, YouTube-style.
+ *
+ * The still is always rendered and is what search engines and print see. The
+ * video element is only created once a hover has actually persisted, so a
+ * pointer sweeping across the grid never triggers eight downloads.
+ *
+ * Falls back to the still, permanently, when:
+ *   - the project has no clip
+ *   - the pointer is coarse (no hover state exists to preview from; tapping
+ *     the card opens the real app instead, which is better than a preview)
+ *   - the visitor asked for reduced motion
+ */
+export function ProjectPreview({
+  name,
+  image,
+  clip,
+}: {
+  name: string;
+  image?: string;
+  clip?: string;
+}) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [armed, setArmed] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const preference = useMotionPreference();
+
+  const canPreview =
+    Boolean(clip) &&
+    preference !== null &&
+    preference.finePointer &&
+    !preference.reduceMotion;
+
+  const onEnter = () => {
+    if (!canPreview) return;
+    // Hover intent: a pointer crossing the card on its way elsewhere should
+    // not start a download.
+    timer.current = setTimeout(() => {
+      setArmed(true);
+      // The element may not exist yet on the first hover; the autoPlay
+      // attribute covers that case, and this covers every later hover.
+      videoRef.current?.play().then(() => setPlaying(true)).catch(() => {});
+    }, CLIP.hoverIntentMs);
+  };
+
+  const onLeave = () => {
+    if (timer.current) {
+      clearTimeout(timer.current);
+      timer.current = null;
+    }
+    const video = videoRef.current;
+    if (video) {
+      video.pause();
+      video.currentTime = 0;
+    }
+    setPlaying(false);
+  };
+
+  return (
+    <div
+      onPointerEnter={onEnter}
+      onPointerLeave={onLeave}
+      className="relative overflow-hidden rounded-lg border border-hairline bg-black/20"
+    >
+      {image ? (
+        <Image
+          src={image}
+          alt={name}
+          width={1456}
+          height={750}
+          className={`h-full w-full object-cover object-top transition-opacity duration-300 ${
+            playing ? "opacity-0" : "opacity-100"
+          }`}
+        />
+      ) : null}
+
+      {armed && clip ? (
+        <video
+          ref={videoRef}
+          src={clip}
+          // Muted is not a preference — browsers refuse to autoplay with sound.
+          muted
+          loop
+          playsInline
+          autoPlay
+          preload="none"
+          aria-hidden="true"
+          tabIndex={-1}
+          onPlaying={() => setPlaying(true)}
+          className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300 ${
+            playing ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      ) : null}
+    </div>
+  );
+}

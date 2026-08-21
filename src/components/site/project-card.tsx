@@ -1,6 +1,6 @@
-import Image from "next/image";
 import type { Project } from "@/content/projects";
 import type { Dictionary } from "@/content/i18n";
+import { ProjectPreview } from "./project-preview";
 
 /** Short label saying what clicking this card will (or won't) do. */
 function availability(project: Project, dict: Dictionary): string {
@@ -52,15 +52,11 @@ export function ProjectCard({
       </header>
 
       {project.image ? (
-        <div className="overflow-hidden rounded-lg border border-hairline bg-black/20">
-          <Image
-            src={project.image}
-            alt={project.name}
-            width={1456}
-            height={750}
-            className="h-full w-full object-cover object-top"
-          />
-        </div>
+        <ProjectPreview
+          name={project.name}
+          image={project.image}
+          clip={project.clip}
+        />
       ) : null}
 
       <p className="text-sm leading-relaxed text-muted">{blurb}</p>

@@ -78,3 +78,12 @@ export const REVEAL = {
   /** Fraction visible before firing. */
   viewportAmount: 0.2,
 } as const;
+
+/** Hover-to-preview clips on project cards. */
+export const CLIP = {
+  /**
+   * How long a pointer must rest on a card before its clip loads. Guards
+   * against a pointer crossing the grid pulling every video down at once.
+   */
+  hoverIntentMs: 180,
+} as const;

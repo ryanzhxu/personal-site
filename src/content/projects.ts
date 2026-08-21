@@ -36,6 +36,13 @@ export type Project = {
   repoUrl?: string;
   /** Path under public/ to a captured still. */
   image?: string;
+  /**
+   * Path under public/ to a short muted clip played on hover. Optional: a
+   * project without one simply keeps its still. Should be landscape to match
+   * the card, and a few seconds of the app actually being used — a title card
+   * or promo shot adds weight without showing anything.
+   */
+  clip?: string;
   private: boolean;
 };
 
