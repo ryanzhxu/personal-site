@@ -42,6 +42,23 @@ export const metadata: Metadata = {
     url: site.url,
     siteName: site.name,
     type: "website",
+    // Drawn at exactly 1200x630 by scripts/make-og-image.swift. Every page
+    // inherits it; the title and description still vary per page and per
+    // locale, which is what the preview headline actually shows.
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: `${site.name} — ${site.domain}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: en.meta.title,
+    description: en.meta.description,
+    images: ["/og.png"],
   },
 };
 
