@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "check": "npm run typecheck && npm run lint",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "preview": "npm run build && wrangler dev",
