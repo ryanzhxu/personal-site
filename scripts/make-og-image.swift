@@ -119,8 +119,8 @@ func draw(_ string: String, font: String, size: CGFloat, color: CGColor,
 draw("RYAN XU", font: monoName, size: 20, color: accent, x: 80, y: 100, tracking: 4.4)
 
 // Headline, wrapped by hand: three balanced lines beat an automatic break here.
-let headline = ["Backend. Applied AI.", "Fintech-grade", "reliability."]
-var hy: CGFloat = 190
+let headline = ["Software engineer,", "backend and applied AI."]
+var hy: CGFloat = 225
 for line in headline {
     draw(line, font: displayName, size: 76, color: text, x: 80, y: hy)
     hy += 84

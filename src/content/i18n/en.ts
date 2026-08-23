@@ -16,9 +16,9 @@ export const en: Dictionary = {
   nav: { work: "Work", beyond: "Beyond", resume: "Resume", contact: "Contact" },
 
   hero: {
-    headline: "Backend. Applied AI. Fintech-grade reliability.",
+    headline: "Software engineer, backend and applied AI.",
     subtext:
-      "Cloud infrastructure, production AI systems, and regulated-grade backend tooling, written to be read and to be trusted.",
+      "Cloud infrastructure, production AI systems, and identity tooling for regulated environments.",
     readout: [
       { label: "Role", value: "Software engineer" },
       { label: "Focus", value: "Backend / platform" },
@@ -64,7 +64,7 @@ export const en: Dictionary = {
         title: "Systems and influence",
         items: [
           "Built a reusable scenario-alignment audit workflow spanning canonical docs, mock routing, end-to-end calls, and assertions.",
-          "Authored the initial agent guidance and AI-engineering workflows; peers later maintained those artifacts as provider, timeout, recovery, summary, and source-collection behavior evolved.",
+          "Built reproducible regression scenarios for non-deterministic AI behaviour: retries, malformed and empty responses, missing grounding, and provider-specific protocol differences.",
           "Influenced technical decisions through dependency mapping, explicit tradeoffs, reproducible investigation, and code review — including correcting course when the evidence changed.",
         ],
       },

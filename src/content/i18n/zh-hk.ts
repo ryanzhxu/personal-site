@@ -30,9 +30,9 @@ export const zhHK: Dictionary = {
   nav: { work: "作品", beyond: "履歷以外", resume: "履歷", contact: "聯絡" },
 
   hero: {
-    headline: "Backend、Applied AI，金融級可靠性。",
+    headline: "軟件工程師，專注 backend 與 applied AI。",
     subtext:
-      "雲端基建、production AI 系統，以及受規管級別的 backend 工具。寫出來是為了讓人讀得懂，也為了讓人信得過。",
+      "雲端基建、production AI 系統，以及受規管環境下的身分驗證工具。",
     readout: [
       { label: "職位", value: "軟件工程師" },
       { label: "專注", value: "Backend / Platform" },
@@ -77,7 +77,7 @@ export const zhHK: Dictionary = {
         title: "系統與影響力",
         items: [
           "建立可重用的情境對齊審核流程，涵蓋 canonical 文件、mock routing、end-to-end 呼叫與 assertion。",
-          "編寫最初的 agent 指引與 AI engineering workflow；其後由同事持續維護，配合 provider、timeout、recovery、summary 及 source collection 行為的演變。",
+          "為非確定性的 AI 行為建立可重現的回歸測試情境：retry、格式錯誤與空白回應、缺少 grounding，以及不同 provider 的協定差異。",
           "透過依賴關係梳理、明確的取捨、可重現的調查與 code review 影響技術決策 — 包括在證據改變時修正方向。",
         ],
       },

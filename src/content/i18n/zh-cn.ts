@@ -37,9 +37,9 @@ export const zhCN: Dictionary = {
   nav: { work: "项目", beyond: "简历之外", resume: "简历", contact: "联系" },
 
   hero: {
-    headline: "Backend、Applied AI，金融级可靠性。",
+    headline: "软件工程师，专注 backend 与 applied AI。",
     subtext:
-      "云基础设施、production AI 系统，以及受监管级别的 backend 工具。写出来是为了让人读得懂，也为了让人信得过。",
+      "云基础设施、production AI 系统，以及受监管环境下的身份验证工具。",
     readout: [
       { label: "职位", value: "软件工程师" },
       { label: "专注", value: "Backend / Platform" },
@@ -84,7 +84,7 @@ export const zhCN: Dictionary = {
         title: "系统与影响力",
         items: [
           "建立可复用的场景对齐审核流程，覆盖 canonical 文档、mock routing、end-to-end 调用与 assertion。",
-          "编写最初的 agent 指南与 AI engineering workflow；此后由同事持续维护，配合 provider、timeout、recovery、summary 及 source collection 行为的演进。",
+          "为非确定性的 AI 行为建立可复现的回归测试场景：retry、格式错误与空响应、缺少 grounding，以及不同 provider 的协议差异。",
           "通过依赖梳理、明确的取舍、可复现的调查与 code review 影响技术决策 — 包括在证据改变时修正方向。",
         ],
       },
