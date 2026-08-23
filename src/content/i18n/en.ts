@@ -92,13 +92,13 @@ export const en: Dictionary = {
     "ai-learning-inbox":
       "Captures AI-related posts as they appear and turns each one into a short summary plus a why-it-matters note, so a feed becomes a reviewable reading queue.",
     "career-intel":
-      "Career intelligence platform that searches authorized job sources and applies hard eligibility gates before any similarity ranking, so results are filtered by what you actually qualify for rather than by keyword overlap.",
+      "Job search that checks eligibility before relevance — hard gates run before any similarity scoring. Every result carries its evidence, gaps, and provenance, plus an honest note on what the run did not cover.",
     "personal-finance-hub":
-      "Balance-sheet-first personal finance app: models what is owned and owed as the primary view, instead of treating transaction history as the center of gravity.",
+      "Balance-sheet-first personal finance, built around one question: what should I do now? It leads with what is owned and owed rather than a scrolling transaction feed.",
     "position-lens":
-      "Read-only portfolio review worker. Produces a deterministic after-close review from a point-in-time snapshot — deliberately not a trading system, and it cannot place an order.",
+      "Read-only portfolio review. It turns a point-in-time snapshot into a deterministic after-close report, requesting outside research only when a position warrants it. There is no order endpoint, by design.",
     "threads-autoposter":
-      "Drafting, scheduling, and publishing pipeline for Threads, with generated copy suggestions and the full OAuth wiring needed to post on a real account.",
+      "Drafting, scheduling, and publishing for Threads. Built to be exercisable before real credentials exist: publishing runs dry by default, and copy generation falls back to deterministic placeholders when no API key is set.",
   },
 
   switcher: { label: "Language" },

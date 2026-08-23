@@ -109,10 +109,15 @@ export const projects: Project[] = [
   },
 
   // --- Private repos -------------------------------------------------------
-  // FIRST-DRAFT COPY. These blurbs were written fresh for a public audience
-  // rather than lifted from internal READMEs, which carry framing not meant
-  // for outside readers. They still want a deliberate writing pass before
-  // launch — do not silently embellish them in the meantime.
+  // Blurbs live in the locale dictionaries, not here. They were rewritten in a
+  // deliberate pass against each repo's own README, so they describe what the
+  // code actually does. Two accuracy notes worth preserving:
+  //   - threads-autoposter publishes in DRY-RUN by default and its Threads
+  //     OAuth is wiring points, not a live posting integration. An earlier
+  //     blurb claimed it posts to a real account. It does not, by default.
+  //   - position-lens has no order endpoint at all. That is a design decision
+  //     worth stating, not a limitation to hide.
+  // Do not embellish these. They are claims about real systems.
   {
     slug: "career-intel",
     name: "career-intel",
