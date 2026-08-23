@@ -17,12 +17,16 @@ export function Hero({ dict }: { dict: Dictionary }) {
       <BackgroundCanvas />
 
       <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+        {/* Balanced hierarchy: the name was a 13.5px eyebrow against a 67.5px
+            headline, a 5:1 ratio that made the tagline the subject of the page.
+            On a personal site the person is the subject. The name now reads at
+            a glance without becoming a business card. */}
+        <p className="text-2xl tracking-tight text-foreground sm:text-3xl">
           {dict.displayName}
         </p>
 
         <div className="mt-6 grid items-end gap-8 md:grid-cols-[minmax(0,560px)_1fr]">
-          <h1 className="text-balance text-4xl leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="text-balance text-3xl leading-[1.12] tracking-tight sm:text-4xl lg:text-5xl">
             {dict.hero.headline}
           </h1>
 
