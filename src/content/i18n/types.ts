@@ -9,7 +9,7 @@ export type Dictionary = {
   nativeName: string;
   /** Root-relative prefix: "" for English, "/zh-hk" etc. */
   prefix: string;
-  /** Displayed name. English and HK use the Latin name; Simplified uses 许泽鸿. */
+  /** Displayed name. The Latin name is used in every locale. */
   displayName: string;
 
   meta: { title: string; description: string };

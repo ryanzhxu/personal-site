@@ -26,11 +26,10 @@ export const zhCN: Dictionary = {
   htmlLang: "zh-Hans",
   nativeName: "简体",
   prefix: "/zh-cn",
-  // The only locale that uses the Chinese name, per Ryan's decision.
-  displayName: "许泽鸿",
+  displayName: "Ryan Xu",
 
   meta: {
-    title: "许泽鸿 — Backend 与 Applied AI 工程师",
+    title: "Ryan Xu — Backend 与 Applied AI 工程师",
     description:
       "软件工程师，专注云基础设施、production AI 系统，以及受监管级别的 backend 工具。",
   },
