@@ -5,7 +5,9 @@ import { HomeView } from "@/components/site/home-view";
 const dict = getDictionary("zh-cn");
 
 export const metadata: Metadata = {
-  title: dict.meta.title,
+  // `absolute` bypasses the root layout's "%s — Ryan Xu" template. These
+  // titles already begin with the name, so the template appended it twice.
+  title: { absolute: dict.meta.title },
   description: dict.meta.description,
   alternates: { canonical: "/zh-cn/", languages: alternatesFor("/") },
 };
