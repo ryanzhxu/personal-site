@@ -42,7 +42,7 @@ export type Dictionary = {
     clusters: Record<string, { title: string; items: string[] }>;
   };
 
-  contact: { heading: string; github: string; resume: string };
+  contact: { heading: string; github: string; linkedin: string; resume: string };
 
   resume: {
     heading: string;

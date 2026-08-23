@@ -71,7 +71,7 @@ export const en: Dictionary = {
     },
   },
 
-  contact: { heading: "Contact", github: "GitHub ↗", resume: "Resume" },
+  contact: { heading: "Contact", github: "GitHub ↗", linkedin: "LinkedIn ↗", resume: "Resume" },
 
   resume: {
     heading: "Resume",

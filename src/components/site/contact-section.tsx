@@ -33,6 +33,18 @@ export function ContactSection({ dict }: { dict: Dictionary }) {
           </Magnetic>
 
           <Magnetic>
+            <a
+              href={site.contact.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor-hover
+              className="inline-flex min-h-11 items-center rounded-full border border-hairline px-6 text-sm transition-colors hover:border-accent hover:text-accent"
+            >
+              {dict.contact.linkedin}
+            </a>
+          </Magnetic>
+
+          <Magnetic>
             <Link
               href={localePath(dict.locale, "/resume/")}
               data-cursor-hover

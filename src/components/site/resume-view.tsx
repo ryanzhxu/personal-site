@@ -65,6 +65,19 @@ export function ResumeView({ dict }: { dict: Dictionary }) {
                     className="underline-offset-4 hover:text-foreground hover:underline"
                   >
                     {resumeHeader.github}
+                  </a>{" "}
+                  ·{" "}
+                  {/* Not from the canonical resume document, which lists only
+                      email, phone and GitHub. Added here because someone who
+                      arrives from a LinkedIn post needs a way back. */}
+                  <a
+                    href={site.contact.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor-hover
+                    className="underline-offset-4 hover:text-foreground hover:underline"
+                  >
+                    linkedin.com/in/ryanzhxu
                   </a>
                 </p>
               </>

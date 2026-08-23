@@ -29,6 +29,7 @@ export const site = {
     // Confirmed by Ryan as the address to publish (2026-08-19).
     email: "ryanxu.dev@gmail.com",
     github: "https://github.com/ryanzhxu",
+    linkedin: "https://www.linkedin.com/in/ryanzhxu/",
   },
 
   resume: {

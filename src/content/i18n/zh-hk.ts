@@ -84,7 +84,7 @@ export const zhHK: Dictionary = {
     },
   },
 
-  contact: { heading: "聯絡", github: "GitHub ↗", resume: "履歷" },
+  contact: { heading: "聯絡", github: "GitHub ↗", linkedin: "LinkedIn ↗", resume: "履歷" },
 
   resume: {
     heading: "履歷",

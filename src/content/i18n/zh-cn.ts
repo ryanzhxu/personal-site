@@ -91,7 +91,7 @@ export const zhCN: Dictionary = {
     },
   },
 
-  contact: { heading: "联系", github: "GitHub ↗", resume: "简历" },
+  contact: { heading: "联系", github: "GitHub ↗", linkedin: "LinkedIn ↗", resume: "简历" },
 
   resume: {
     heading: "简历",
