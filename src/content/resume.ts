@@ -18,12 +18,13 @@
  * Bullets are transcribed verbatim. They are claims about real work — do not
  * reword, sharpen, or add numbers to them.
  *
- * ONE DELIBERATE DEVIATION from the canonical document: the PSPC bullet said
- * "SQL Server". Ryan confirmed the database was MySQL — he worked in MySQL
- * Workbench, which connects only to MySQL and MariaDB. The site must not
- * publish a false claim, so it says MySQL here. **The canonical resume still
- * says SQL Server and needs the same correction.** Do not "restore" this line
- * from the source document until that is fixed.
+ * UNRESOLVED: the PSPC database. This line was briefly changed to "MySQL" on
+ * Ryan's recollection of using MySQL Workbench, then reverted. Two independent
+ * 2021 documents contradict that recollection: the PSPC job posting lists
+ * "Microsoft SQL Server" among the development tools, and his own work-term
+ * presentation describes Entity Framework code-first migrations without
+ * naming MySQL. The original wording is restored because it is the
+ * corroborated one. Do not change it again without a source.
  */
 
 export type ResumeHeader = {
@@ -138,7 +139,7 @@ export const resumeExperience: ResumeOrg[] = [
         period: "Sep 2021 – Apr 2022",
         bullets: [
           "Developed and maintained government ASP.NET MVC applications in C#, translating client requirements into production features and fixes.",
-          "Maintained Entity Framework and MySQL data workflows while investigating defects across UI, application, and data layers in .NET services backed by relational databases.",
+          "Maintained Entity Framework and SQL Server data workflows while investigating defects across UI, application, and data layers in .NET services backed by relational databases.",
           "Supported production websites and contributed to requirements and solution reviews with client and development teams.",
         ],
       },
