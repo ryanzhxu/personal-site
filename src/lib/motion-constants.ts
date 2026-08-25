@@ -84,6 +84,41 @@ export const REVEAL = {
   viewportAmount: 0.2,
 } as const;
 
+/**
+ * Flow diagrams on project cards that have no publishable screenshot.
+ * Sized for the card's 16:9 box at roughly 346px wide, which is what the
+ * three-column grid gives at desktop.
+ */
+export const DIAGRAM = {
+  /** Backdrop dot grid. Tighter than the hero's, since the box is small. */
+  fieldGap: 13,
+  fieldRadius: 0.9,
+  fieldAlpha: 0.055,
+
+  boxWidth: 26,
+  boxHeight: 15,
+  boxRadius: 3.5,
+  boxAlpha: 0.5,
+
+  gateSize: 8.5,
+  dotRadius: 2.6,
+  dotAlpha: 0.45,
+
+  accentFillAlpha: 0.15,
+  accentLineWidth: 1.5,
+
+  edgeAlpha: 0.34,
+  edgeFaintAlpha: 0.16,
+  dash: [3, 3],
+  /** Below this px delta on either axis, draw a straight line, not a curve. */
+  curveThreshold: 4,
+
+  /** Fallbacks only; the live values are read from CSS. */
+  fallbackAccent: "#e8703c",
+  fallbackInk: "#f3f1ea",
+  fallbackInkRgb: "243, 241, 234",
+} as const;
+
 /** Hover-to-preview clips on project cards. */
 export const CLIP = {
   /**

@@ -1,6 +1,8 @@
 import type { Project } from "@/content/projects";
 import type { Dictionary } from "@/content/i18n";
 import { ProjectPreview } from "./project-preview";
+import { ProjectDiagram } from "./project-diagram";
+import { projectDiagrams } from "@/content/project-diagrams";
 
 /** Short label saying what clicking this card will (or won't) do. */
 function availability(project: Project, dict: Dictionary): string {
@@ -19,6 +21,7 @@ export function ProjectCard({
   // Falls back to English if a locale is missing a blurb, so a gap shows as
   // untranslated copy rather than an empty card.
   const blurb = dict.projects[project.slug];
+  const diagram = projectDiagrams[project.slug];
 
   return (
     <article
@@ -51,12 +54,17 @@ export function ProjectCard({
         </span>
       </header>
 
+      {/* A real screenshot always wins. The diagram is the fallback for the
+          tools that are private or headless, so every card carries the same
+          16:9 block instead of the grid mixing two card anatomies. */}
       {project.image ? (
         <ProjectPreview
           name={project.name}
           image={project.image}
           clip={project.clip}
         />
+      ) : diagram ? (
+        <ProjectDiagram diagram={diagram} />
       ) : null}
 
       <p className="text-sm leading-relaxed text-muted">{blurb}</p>
