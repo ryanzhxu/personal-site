@@ -96,6 +96,7 @@ export const projects: Project[] = [
     // ryanzhxu/quirky does not exist. Pointing at it produced a 404 behind the
     // card's "Source" link. Restore this line once the repo is pushed.
     image: "/projects/quirky-homepage.png",
+    clip: "/projects/quirky.mp4",
     private: false,
   },
   {
