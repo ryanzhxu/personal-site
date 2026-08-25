@@ -80,20 +80,22 @@ export const projects: Project[] = [
     private: false,
   },
   {
-    slug: "orbit",
-    name: "orbit",
+    slug: "quirky",
+    name: "quirky",
     blurb: "",
     stack: ["Vanilla JS", "PWA", "Cloudflare Pages"],
     presentation: "link",
     // Pure client-side: no build step, no backend, no API keys, and verified to
     // make no outbound network calls at all. That is what makes it the one
     // project safe to embed live, if an embed is ever reintroduced.
-    liveUrl: "https://playorbit.pages.dev/",
-    // No repoUrl: ryanzhxu/orbit does not exist on GitHub yet — Orbit is still
-    // local-only. Pointing at it produced a 404 behind the card's "Source"
-    // link. Restore this line once the repo is pushed.
-    image: "/projects/orbit-homepage.png",
-    clip: "/projects/orbit.mp4",
+    //
+    // Renamed from "orbit" (playorbit.pages.dev) in the Quirky rebrand. The old
+    // host still 301s here, but the card points at the canonical domain.
+    liveUrl: "https://quirky.gg/",
+    // No repoUrl: the repo is still local-only with no remote configured, so
+    // ryanzhxu/quirky does not exist. Pointing at it produced a 404 behind the
+    // card's "Source" link. Restore this line once the repo is pushed.
+    image: "/projects/quirky-homepage.png",
     private: false,
   },
   {

@@ -150,8 +150,8 @@ export const zhCN: Dictionary = {
       "市场分析控制台：analyst 与 screener 服务构建在 Cloudflare Worker API 之上，配合已部署的 React 前端，用于研究与服务健康监控。",
     "badminton-scheduler":
       "为固定羽毛球小组设计的轮换调度工具：平衡场地、球员与队伍冲突规则，然后生成并跟踪每周赛程。",
-    "orbit":
-      "集合八个浏览器小游戏与工具的 hub — 每日谜题、测验与计算器。无 build step、无后端、无需账户、无需下载：打开即玩。",
+    "quirky":
+      "集合浏览器小游戏与工具的 hub — 十一款每日谜题，另有测验与计算器。无 build step、无后端、无需账户、无需下载：打开即玩。",
     "ai-learning-inbox":
       "持续收集 AI 相关帖子，将每条转化为简短摘要及「为何重要」注释，让 feed 变成可回顾的阅读列表。",
     "career-intel":
