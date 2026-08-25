@@ -13,7 +13,7 @@ export const en: Dictionary = {
       "Software engineer working on cloud infrastructure, production AI systems, and regulated-grade backend tooling.",
   },
 
-  nav: { work: "Work", beyond: "Beyond", resume: "Resume", contact: "Contact" },
+  nav: { work: "Work", experience: "Experience", beyond: "Beyond", resume: "Resume", contact: "Contact" },
 
   hero: {
     headline: "Software engineer, backend and applied AI.",
@@ -67,6 +67,49 @@ export const en: Dictionary = {
           "Built reproducible regression scenarios for non-deterministic AI behaviour: retries, malformed and empty responses, missing grounding, and provider-specific protocol differences.",
           "Influenced technical decisions through dependency mapping, explicit tradeoffs, reproducible investigation, and code review — including correcting course when the evidence changed.",
         ],
+      },
+    },
+  },
+
+  experience: {
+    heading: "Experience",
+    intro:
+      "Three years at an identity-verification company, from co-op to Software Engineer II, plus a term teaching the systems course that explains why any of it works.",
+    locations: {
+      trulioo: "Vancouver, Canada",
+      ubc: "Vancouver, Canada",
+      pspc: "Vancouver, Canada",
+    },
+    roles: {
+      "trulioo-swe2": {
+        title: "Software Engineer II",
+        period: "Feb 2025 – Present",
+        description:
+          "Backend for AI-assisted business-entity and beneficial-ownership discovery: provider-backed APIs, grounded search, and the deterministic regression coverage that now gates every merge.",
+      },
+      "trulioo-junior": {
+        title: "Junior Software Engineer",
+        period: "Apr 2023 – Jan 2025",
+        description:
+          "A customer-facing verification microfrontend, and the event-driven persistence behind it — retries, sequencing, duplicate events, and eventual consistency.",
+      },
+      "trulioo-coop": {
+        title: "Junior Software Engineer, Co-op",
+        period: "May – Dec 2022",
+        description:
+          "Full-stack business-verification work across 88 tickets. Owned one feature end to end — web UI, microfrontend, SDK, and configuration — then filed the follow-on refactor unprompted. Closed the term prototyping a graph database that mapped company-ownership relationships from public registry data.",
+      },
+      "ubc-ta": {
+        title: "Teaching Assistant, CPSC 213",
+        period: "Jan – Apr 2023",
+        description:
+          "Introduction to Computer Systems: the course that takes students from high-level code down to assembly, memory layout, I/O devices, virtual processors, and concurrency. Supported roughly 470 students across three lecture sections — ran labs, held office hours, answered the course forum, graded, and invigilated.",
+      },
+      "pspc-coop": {
+        title: "Web Application Developer, Co-op",
+        period: "Sep 2021 – Apr 2022",
+        description:
+          "Internal web applications for regional government clients, backend and frontend. Reviewed teammates' pull requests, supported client requests directly, and shipped a full-stack feature spanning a jQuery form and a code-first migration that moved a foreign key between tables.",
       },
     },
   },

@@ -2,6 +2,7 @@ import type { Dictionary } from "@/content/i18n";
 import { Header } from "./header";
 import { Hero } from "./hero";
 import { ProjectsGrid } from "./projects-grid";
+import { ExperienceSection } from "./experience-section";
 import { BeyondResumeSection } from "./beyond-resume-section";
 import { ContactSection } from "./contact-section";
 
@@ -21,6 +22,7 @@ export function HomeView({ dict }: { dict: Dictionary }) {
       <main>
         <Hero dict={dict} />
         <ProjectsGrid dict={dict} />
+        <ExperienceSection dict={dict} />
         <BeyondResumeSection dict={dict} />
         <ContactSection dict={dict} />
       </main>

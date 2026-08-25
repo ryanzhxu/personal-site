@@ -18,13 +18,11 @@
  * Bullets are transcribed verbatim. They are claims about real work — do not
  * reword, sharpen, or add numbers to them.
  *
- * UNRESOLVED: the PSPC database. This line was briefly changed to "MySQL" on
- * Ryan's recollection of using MySQL Workbench, then reverted. Two independent
- * 2021 documents contradict that recollection: the PSPC job posting lists
- * "Microsoft SQL Server" among the development tools, and his own work-term
- * presentation describes Entity Framework code-first migrations without
- * naming MySQL. The original wording is restored because it is the
- * corroborated one. Do not change it again without a source.
+ * RESOLVED: the PSPC database is SQL Server, as originally written. This line
+ * was briefly changed to "MySQL" on a recollection of using MySQL Workbench,
+ * then reverted when the 2021 PSPC job posting turned up listing "Microsoft
+ * SQL Server" among the development tools. Ryan confirmed SQL Server on
+ * 2026-08-23. Do not change it again.
  */
 
 export type ResumeHeader = {

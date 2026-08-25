@@ -34,7 +34,7 @@ export const zhCN: Dictionary = {
       "软件工程师，专注云基础设施、production AI 系统，以及受监管级别的 backend 工具。",
   },
 
-  nav: { work: "项目", beyond: "简历之外", resume: "简历", contact: "联系" },
+  nav: { work: "项目", experience: "工作经历", beyond: "简历之外", resume: "简历", contact: "联系" },
 
   hero: {
     headline: "软件工程师，专注 backend 与 applied AI。",
@@ -87,6 +87,49 @@ export const zhCN: Dictionary = {
           "为非确定性的 AI 行为建立可复现的回归测试场景：retry、格式错误与空响应、缺少 grounding，以及不同 provider 的协议差异。",
           "通过依赖梳理、明确的取舍、可复现的调查与 code review 影响技术决策 — 包括在证据改变时修正方向。",
         ],
+      },
+    },
+  },
+
+  experience: {
+    heading: "工作经历",
+    intro:
+      "在一家身份验证公司三年，从 co-op 到 Software Engineer II；另有一学期担任系统课程助教，那门课正好解释了这一切为何成立。",
+    locations: {
+      trulioo: "加拿大温哥华",
+      ubc: "加拿大温哥华",
+      pspc: "加拿大温哥华",
+    },
+    roles: {
+      "trulioo-swe2": {
+        title: "Software Engineer II",
+        period: "2025年2月 – 至今",
+        description:
+          "为 AI 辅助的企业实体与最终受益人发现构建 backend：provider 支撑的 API、grounded search，以及目前把关每次 merge 的确定性回归测试。",
+      },
+      "trulioo-junior": {
+        title: "Junior Software Engineer",
+        period: "2023年4月 – 2025年1月",
+        description:
+          "面向客户的验证 microfrontend，以及其背后的 event-driven 持久化 — retry、排序、重复事件与最终一致性。",
+      },
+      "trulioo-coop": {
+        title: "Junior Software Engineer（Co-op）",
+        period: "2022年5月 – 12月",
+        description:
+          "横跨 88 张 ticket 的全栈企业验证工作。独立完成一项功能的端到端交付 — web UI、microfrontend、SDK 与配置 — 此后主动提交后续重构。学期末以一个 graph database 原型收尾，从公开登记数据梳理公司股权关系。",
+      },
+      "ubc-ta": {
+        title: "CPSC 213 助教",
+        period: "2023年1月 – 4月",
+        description:
+          "Introduction to Computer Systems：从高级代码一路讲到 assembly、内存布局、I/O 设备、virtual processor 与并发。支持三个讲课班约 470 名学生 — 主持 lab、开放办公时间、回复课程论坛、批改与监考。",
+      },
+      "pspc-coop": {
+        title: "Web Application Developer（Co-op）",
+        period: "2021年9月 – 2022年4月",
+        description:
+          "为区域政府客户开发内部网页应用，前后端兼顾。评审同事的 pull request、直接处理客户需求，并交付一项全栈功能，涵盖 jQuery 表单与一次 code-first migration，把外键从一个表移到另一个表。",
       },
     },
   },

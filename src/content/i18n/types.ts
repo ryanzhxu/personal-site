@@ -14,7 +14,7 @@ export type Dictionary = {
 
   meta: { title: string; description: string };
 
-  nav: { work: string; beyond: string; resume: string; contact: string };
+  nav: { work: string; experience: string; beyond: string; resume: string; contact: string };
 
   hero: {
     headline: string;
@@ -40,6 +40,15 @@ export type Dictionary = {
     intro: string;
     /** Keyed by cluster id from beyond-resume.ts. */
     clusters: Record<string, { title: string; items: string[] }>;
+  };
+
+  experience: {
+    heading: string;
+    intro: string;
+    /** Keyed by company id from experience.ts. */
+    locations: Record<string, string>;
+    /** Keyed by role id from experience.ts. */
+    roles: Record<string, { title: string; period: string; description: string }>;
   };
 
   contact: { heading: string; github: string; linkedin: string; resume: string };

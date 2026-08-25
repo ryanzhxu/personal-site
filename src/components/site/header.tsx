@@ -7,13 +7,14 @@ import { ThemeToggle } from "./theme-toggle";
 /**
  * Sticky nav.
  *
- * Deliberately not a hamburger: there are only four destinations plus a short
- * language switcher, and at 360px they still fit. A disclosure menu would add
- * a JavaScript state machine and a focus trap to hide four short words.
+ * Deliberately not a hamburger: there are only five destinations plus a short
+ * language switcher, and they wrap to fit at 360px. A disclosure menu would
+ * add a JavaScript state machine and a focus trap to hide five short words.
  */
 export function Header({ dict, path }: { dict: Dictionary; path: string }) {
   const items = [
     { label: dict.nav.work, href: `${localePath(dict.locale, "/")}#work` },
+    { label: dict.nav.experience, href: `${localePath(dict.locale, "/")}#experience` },
     { label: dict.nav.beyond, href: `${localePath(dict.locale, "/")}#beyond` },
     { label: dict.nav.resume, href: localePath(dict.locale, "/resume/") },
     { label: dict.nav.contact, href: `${localePath(dict.locale, "/")}#contact` },

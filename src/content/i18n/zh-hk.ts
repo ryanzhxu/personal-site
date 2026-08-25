@@ -27,7 +27,7 @@ export const zhHK: Dictionary = {
       "軟件工程師，專注雲端基建、production AI 系統，以及受規管級別的 backend 工具。",
   },
 
-  nav: { work: "作品", beyond: "履歷以外", resume: "履歷", contact: "聯絡" },
+  nav: { work: "作品", experience: "工作經驗", beyond: "履歷以外", resume: "履歷", contact: "聯絡" },
 
   hero: {
     headline: "軟件工程師，專注 backend 與 applied AI。",
@@ -80,6 +80,49 @@ export const zhHK: Dictionary = {
           "為非確定性的 AI 行為建立可重現的回歸測試情境：retry、格式錯誤與空白回應、缺少 grounding，以及不同 provider 的協定差異。",
           "透過依賴關係梳理、明確的取捨、可重現的調查與 code review 影響技術決策 — 包括在證據改變時修正方向。",
         ],
+      },
+    },
+  },
+
+  experience: {
+    heading: "工作經驗",
+    intro:
+      "在一間身分驗證公司三年，由 co-op 到 Software Engineer II；另有一學期擔任系統課程助教，那門課正好解釋了這一切為何行得通。",
+    locations: {
+      trulioo: "加拿大溫哥華",
+      ubc: "加拿大溫哥華",
+      pspc: "加拿大溫哥華",
+    },
+    roles: {
+      "trulioo-swe2": {
+        title: "Software Engineer II",
+        period: "2025年2月 – 現在",
+        description:
+          "為 AI 輔助的企業實體與最終受益人查找建立 backend：provider 支援的 API、grounded search，以及現時把關每次 merge 的確定性回歸測試。",
+      },
+      "trulioo-junior": {
+        title: "Junior Software Engineer",
+        period: "2023年4月 – 2025年1月",
+        description:
+          "面向客戶的驗證 microfrontend，以及其背後的 event-driven 持久化 — retry、排序、重複事件與最終一致性。",
+      },
+      "trulioo-coop": {
+        title: "Junior Software Engineer（Co-op）",
+        period: "2022年5月 – 12月",
+        description:
+          "橫跨 88 張 ticket 的全端企業驗證工作。獨力完成一項功能的端到端交付 — web UI、microfrontend、SDK 與設定 — 其後主動提交後續重構。學期尾以一個 graph database 原型作結，從公開登記資料整理公司股權關係。",
+      },
+      "ubc-ta": {
+        title: "CPSC 213 助教",
+        period: "2023年1月 – 4月",
+        description:
+          "Introduction to Computer Systems：由高階程式碼一路講到 assembly、記憶體佈局、I/O 裝置、virtual processor 與並行處理。支援三個講課組別約 470 名學生 — 主持 lab、開放辦公時間、回覆課程論壇、批改及監考。",
+      },
+      "pspc-coop": {
+        title: "Web Application Developer（Co-op）",
+        period: "2021年9月 – 2022年4月",
+        description:
+          "為區域政府客戶開發內部網頁應用，前後端兼顧。審核同事的 pull request、直接處理客戶需求，並交付一項全端功能，涵蓋 jQuery 表單與一次 code-first migration，把外鍵由一個表移到另一個表。",
       },
     },
   },
