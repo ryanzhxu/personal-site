@@ -3,6 +3,11 @@
 # These live here rather than in next.config.ts because `output: "export"`
 # produces plain files with no server to run a headers() function.
 #
+# Cloudflare injects its Web Analytics beacon at the edge, from
+# static.cloudflareinsights.com, and the beacon reports to cloudflareinsights.com.
+# Both are allow-listed below. Without them the browser blocked the script on
+# every page load and the analytics recorded nothing at all.
+#
 # No frame-src allowance: the site no longer embeds anything in an iframe.
 # Project cards open the live app in a new tab instead. If an embed or a video
 # host is ever reintroduced, this policy has to grant that origin explicitly.
@@ -12,4 +17,4 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'

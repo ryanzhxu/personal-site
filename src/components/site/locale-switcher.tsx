@@ -23,6 +23,12 @@ export function LocaleSwitcher({
           <Link
             key={dict.locale}
             href={localePath(dict.locale, path)}
+            // This link sits in the sticky header, so it is in the viewport
+            // on every page. With Next's default prefetch, that pulled each
+            // other locale's route — and its CJK font subsets — for visitors
+            // who never switch language: 992KB of Chinese fonts on an English
+            // page, 60% of total page weight. Measured before and after.
+            prefetch={false}
             hrefLang={dict.htmlLang}
             lang={dict.htmlLang}
             aria-current={current ? "true" : undefined}
