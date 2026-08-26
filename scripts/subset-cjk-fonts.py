@@ -65,9 +65,27 @@ CJK_PATTERN = re.compile(
 )
 
 
+def strip_comments(text: str) -> str:
+    """
+    Remove JS block and line comments.
+
+    Needed because the dictionaries document their own translation choices in
+    comments, and those tables cite the *other* locale's wording — zh-cn.ts
+    lists 履歷 → 简历 and friends to explain why it is not a character
+    conversion of the HK file. Scanning raw file text therefore baked 26
+    Traditional glyphs into the Simplified subset that no page ever renders,
+    and 6 the other way. Documentation should not cost font bytes.
+
+    Textual rather than a real parser: verified that no dictionary string
+    contains "//" or "/*", so nothing inside quotes is at risk.
+    """
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    return re.sub(r"^\s*//.*$", "", text, flags=re.M)
+
+
 def chars_for(dict_path: pathlib.Path) -> set[str]:
-    """Every CJK character appearing in a dictionary file."""
-    text = dict_path.read_text(encoding="utf-8")
+    """Every CJK character the dictionary actually renders."""
+    text = strip_comments(dict_path.read_text(encoding="utf-8"))
     return set(CJK_PATTERN.findall(text))
 
 

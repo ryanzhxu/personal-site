@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { alternatesFor, getDictionary } from "@/content/i18n";
+import { socialFor } from "@/lib/metadata";
 import { HomeView } from "@/components/site/home-view";
 
 const dict = getDictionary("zh-cn");
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   title: { absolute: dict.meta.title },
   description: dict.meta.description,
   alternates: { canonical: "/zh-cn/", languages: alternatesFor("/") },
+  ...socialFor(dict, "/"),
 };
 
 export default function LocalisedHomePage() {

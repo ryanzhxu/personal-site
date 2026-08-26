@@ -51,10 +51,22 @@ def covered(font_path: pathlib.Path) -> set[int]:
     return codepoints
 
 
+def strip_comments(text: str) -> str:
+    """
+    Remove JS block and line comments, so the dictionaries' own documentation
+    does not count toward required coverage. Those comments cite the other
+    locale's wording, which would otherwise demand Traditional glyphs from the
+    Simplified fonts. Mirrors subset-cjk-fonts.py — keep the two in step.
+    """
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    return re.sub(r"^\s*//.*$", "", text, flags=re.M)
+
+
 def main() -> int:
     failed = False
     for locale, (dict_path, fonts) in LOCALES.items():
-        needed = {ord(c) for c in CJK_PATTERN.findall(dict_path.read_text(encoding="utf-8"))}
+        text = strip_comments(dict_path.read_text(encoding="utf-8"))
+        needed = {ord(c) for c in CJK_PATTERN.findall(text)}
         for name in fonts:
             path = FONTS / name
             if not path.exists():

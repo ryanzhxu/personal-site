@@ -42,9 +42,13 @@ export const metadata: Metadata = {
     url: site.url,
     siteName: site.name,
     type: "website",
-    // Drawn at exactly 1200x630 by scripts/make-og-image.swift. Every page
-    // inherits it; the title and description still vary per page and per
-    // locale, which is what the preview headline actually shows.
+    // Drawn at exactly 1200x630 by scripts/make-og-image.swift, and
+    // language-neutral so one file serves all three locales.
+    //
+    // NOTE: this whole openGraph block is the ENGLISH one. Next merges
+    // metadata shallowly, so a locale page that sets only title and
+    // description still inherits these English values — which is exactly the
+    // bug that shipped. The locale pages spread socialFor() to override it.
     images: [
       {
         url: "/og.png",
