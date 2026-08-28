@@ -7,11 +7,17 @@
  * and a clear line between what is established and what is not.
  *
  * DELIBERATE OMISSIONS. The same notes cover 9/11 and al-Qaeda, American
- * military power, and China-versus-United States comparisons. None of that
- * appears here. The first is heavy for a portfolio; the other two are
- * politically loaded for exactly the employers this site is aimed at. The
- * material is good and the reasoning in it is careful — it just does not
- * belong on a page whose job is to get him interviewed.
+ * military power, China-versus-United States comparisons, and the founding of
+ * the Spanish missions in California. None of that appears here.
+ *
+ * The test each entry has to pass is not "is it true" — all of it is — but
+ * "can a stranger reach a bad impression of Ryan from it in two seconds".
+ * War, contested geopolitics, and colonisation recounted as pleasant trivia
+ * all fail that test. The mission item failed it last: retelling a 1769
+ * expedition that "planted a claim", and the mission towns it left behind, as
+ * charming roadside history skips what those missions did to the Indigenous
+ * people of California. Written carefully it could be fine; written short, on
+ * a page whose job is to get him interviewed, it cannot be.
  *
  * Structure only. Prose lives in the locale dictionaries, keyed by id.
  */
@@ -21,6 +27,5 @@ export type CuriosityItem = { id: string };
 export const curiosity: CuriosityItem[] = [
   { id: "first-freeway" },
   { id: "cars-first" },
-  { id: "waystation" },
   { id: "alaska" },
 ];

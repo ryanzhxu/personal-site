@@ -129,10 +129,6 @@ export const en: Dictionary = {
         title: "Why Los Angeles spreads and New York stacks",
         body: "New York's shape was set in the 19th century, before the car, on an island with nowhere to go but up — so it built density and rail. Los Angeles boomed exactly as mass car ownership arrived, in an open basin with no such constraint, so it built freeways instead. New York: density first, cars adapted to it. Los Angeles: cars first, the city adapted to them.",
       },
-      "waystation": {
-        title: "San Diego was meant to be a waystation",
-        body: "Spain founded it in 1769 not for the harbour but out of fear of Russian and British expansion down the Pacific coast. The Portolá expedition walked north from Baja California to plant a claim, with Monterey as the real prize. San Diego became the first permanent settlement largely because Monterey proved hard to find. The mission towns strung along I-5 still trace that walk.",
-      },
       "alaska": {
         title: "What separates Alaska is the reason it was sold",
         body: "Russia sold Alaska in 1867 for $7.2 million, partly against Crimean War debt and partly to keep it out of British hands. Britain held what is now British Columbia — and that same territory is what still separates Alaska from the rest of the country today.",
