@@ -113,6 +113,9 @@ export const DIAGRAM = {
   /** Below this px delta on either axis, draw a straight line, not a curve. */
   curveThreshold: 4,
 
+  /** How early to draw, relative to the viewport. One screen of warning. */
+  paintMargin: "100% 0px",
+
   /** Fallbacks only; the live values are read from CSS. */
   fallbackAccent: "#e8703c",
   fallbackInk: "#f3f1ea",

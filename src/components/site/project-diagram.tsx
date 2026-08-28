@@ -180,10 +180,34 @@ export function ProjectDiagram({ diagram }: { diagram: Diagram }) {
       paint();
     };
 
-    repaint();
+    // Paint on approach, not on load.
+    //
+    // Five canvases all painting during hydration pushed LCP from 1.6s to
+    // 2.8s, because the main thread was busy drawing cards that were still
+    // far below the fold. `rootMargin` starts the work a screen early, so a
+    // card is always already drawn by the time it is scrolled to — the
+    // deferral is invisible, it just stops competing with first paint.
+    //
+    // Once painted the observer is done: this is a static drawing, so there
+    // is nothing to repeat on re-entry.
+    let painted = false;
+    const approach = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        painted = true;
+        approach.disconnect();
+        repaint();
+      },
+      { rootMargin: DIAGRAM.paintMargin },
+    );
+    approach.observe(host);
 
     // The toggle stamps data-theme on <html>.
-    const themeObserver = new MutationObserver(repaint);
+    const onChange = () => {
+      if (painted) repaint();
+    };
+
+    const themeObserver = new MutationObserver(onChange);
     themeObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["data-theme"],
@@ -193,14 +217,15 @@ export function ProjectDiagram({ diagram }: { diagram: Diagram }) {
     // theme change with no data-theme stamp would otherwise leave it painted
     // in the previous theme's colours until something else forced a repaint.
     const media = window.matchMedia("(prefers-color-scheme: light)");
-    media.addEventListener("change", repaint);
+    media.addEventListener("change", onChange);
 
-    const resizeObserver = new ResizeObserver(repaint);
+    const resizeObserver = new ResizeObserver(onChange);
     resizeObserver.observe(host);
 
     return () => {
+      approach.disconnect();
       themeObserver.disconnect();
-      media.removeEventListener("change", repaint);
+      media.removeEventListener("change", onChange);
       resizeObserver.disconnect();
     };
   }, [diagram]);
