@@ -20,6 +20,8 @@ export type Dictionary = {
     headline: string;
     subtext: string;
     readout: { label: string; value: string }[];
+    /** One line on where he is from, which is also why the site is trilingual. */
+    origin: string;
     viewProjects: string;
     resume: string;
   };
@@ -49,6 +51,13 @@ export type Dictionary = {
     locations: Record<string, string>;
     /** Keyed by role id from experience.ts. */
     roles: Record<string, { title: string; period: string; description: string }>;
+  };
+
+  curiosity: {
+    heading: string;
+    intro: string;
+    /** Keyed by id from curiosity.ts. */
+    items: Record<string, { title: string; body: string }>;
   };
 
   contact: { heading: string; github: string; linkedin: string; resume: string };

@@ -24,6 +24,8 @@ export const en: Dictionary = {
       { label: "Focus", value: "Backend / platform" },
       { label: "Also", value: "Applied AI, fintech" },
     ],
+    origin:
+      "Born in Toronto, part of a childhood in Guangzhou, grew up in Vancouver. Native Cantonese speaker — which is why this site reads in three languages.",
     viewProjects: "View projects",
     resume: "Resume",
   },
@@ -110,6 +112,30 @@ export const en: Dictionary = {
         period: "Sep 2021 – Apr 2022",
         description:
           "Internal web applications for regional government clients, backend and frontend. Reviewed teammates' pull requests, supported client requests directly, and shipped a full-stack feature spanning a jQuery form and a code-first migration that moved a foreign key between tables.",
+      },
+    },
+  },
+
+  curiosity: {
+    heading: "Curiosity",
+    intro:
+      "Not work. I like understanding why a place ended up the way it did, and I hold it to the same standard as everything else here: causes in order, dates attached, and a clear line between what I have established and what I have not.",
+    items: {
+      "first-freeway": {
+        title: "America's first freeway still runs on 1940 rules",
+        body: "The Arroyo Seco Parkway opened on 30 December 1940, between downtown Los Angeles and Pasadena. It is a National Historic Landmark, which means it was never modernised — stop signs at the on-ramps, no acceleration lanes. I spent a day driving Los Angeles in January 2026 and almost certainly never touched it.",
+      },
+      "cars-first": {
+        title: "Why Los Angeles spreads and New York stacks",
+        body: "New York's shape was set in the 19th century, before the car, on an island with nowhere to go but up — so it built density and rail. Los Angeles boomed exactly as mass car ownership arrived, in an open basin with no such constraint, so it built freeways instead. New York: density first, cars adapted to it. Los Angeles: cars first, the city adapted to them.",
+      },
+      "waystation": {
+        title: "San Diego was meant to be a waystation",
+        body: "Spain founded it in 1769 not for the harbour but out of fear of Russian and British expansion down the Pacific coast. The Portolá expedition walked north from Baja California to plant a claim, with Monterey as the real prize. San Diego became the first permanent settlement largely because Monterey proved hard to find. The mission towns strung along I-5 still trace that walk.",
+      },
+      "alaska": {
+        title: "What separates Alaska is the reason it was sold",
+        body: "Russia sold Alaska in 1867 for $7.2 million, partly against Crimean War debt and partly to keep it out of British hands. Britain held what is now British Columbia — and that same territory is what still separates Alaska from the rest of the country today.",
       },
     },
   },

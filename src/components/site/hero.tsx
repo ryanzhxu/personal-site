@@ -55,6 +55,12 @@ export function Hero({ dict }: { dict: Dictionary }) {
           {dict.hero.subtext}
         </p>
 
+        {/* Says why the language switcher exists. Without it a visitor meets
+            three locales in the header with no reason given. */}
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-dim">
+          {dict.hero.origin}
+        </p>
+
         <div className="mt-10 flex flex-wrap items-center gap-3">
           <Magnetic>
             <Link

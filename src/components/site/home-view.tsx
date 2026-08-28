@@ -4,6 +4,7 @@ import { Hero } from "./hero";
 import { ProjectsGrid } from "./projects-grid";
 import { ExperienceSection } from "./experience-section";
 import { BeyondResumeSection } from "./beyond-resume-section";
+import { CuriositySection } from "./curiosity-section";
 import { ContactSection } from "./contact-section";
 
 /**
@@ -24,6 +25,7 @@ export function HomeView({ dict }: { dict: Dictionary }) {
         <ProjectsGrid dict={dict} />
         <ExperienceSection dict={dict} />
         <BeyondResumeSection dict={dict} />
+        <CuriositySection dict={dict} />
         <ContactSection dict={dict} />
       </main>
     </div>
