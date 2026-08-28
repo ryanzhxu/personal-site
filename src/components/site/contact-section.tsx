@@ -53,6 +53,15 @@ export function ContactSection({ dict }: { dict: Dictionary }) {
               {dict.contact.resume}
             </Link>
           </Magnetic>
+          <Magnetic>
+            <Link
+              href={localePath(dict.locale, "/colophon/")}
+              data-cursor-hover
+              className="inline-flex min-h-11 items-center rounded-full border border-hairline px-6 text-sm transition-colors hover:border-accent hover:text-accent"
+            >
+              {dict.colophon.link}
+            </Link>
+          </Magnetic>
         </div>
 
         <p className="mt-12 font-mono text-xs text-muted-dim">

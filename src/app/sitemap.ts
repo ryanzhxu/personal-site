@@ -11,7 +11,7 @@ import { alternatesFor, localePath, locales } from "@/content/i18n";
  */
 export const dynamic = "force-static";
 
-const paths = ["/", "/resume/"];
+const paths = ["/", "/resume/", "/colophon/"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return paths.flatMap((path) =>

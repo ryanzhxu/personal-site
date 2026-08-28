@@ -60,6 +60,18 @@ export type Dictionary = {
     items: Record<string, { title: string; body: string }>;
   };
 
+  colophon: {
+    heading: string;
+    intro: string;
+    /** Keyed by the ids in colophon.ts. */
+    entries: Record<string, { title: string; body: string }>;
+    /** Label preceding each measured figure. */
+    measuredLabel: string;
+    /** Link text from the contact section. */
+    link: string;
+    footnote: string;
+  };
+
   contact: { heading: string; github: string; linkedin: string; resume: string };
 
   resume: {
