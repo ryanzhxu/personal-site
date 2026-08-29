@@ -190,8 +190,8 @@ export const en: Dictionary = {
   projects: {
     "finance-monorepo":
       "Market analysis console: an analyst and screener service behind a Cloudflare Worker API, with a deployed React frontend for research and service health.",
-    "badminton-scheduler":
-      "Rotation scheduler for a recurring badminton group: balances courts, players, and team-conflict rules, then generates and tracks each week's matches.",
+    "courtly":
+      "A free rotation generator for racquet sports — badminton, pickleball, tennis, padel, table tennis. Paste a player list and it builds fair rounds: everyone plays, partners change, and the pairings you want kept apart stay apart. Every player opens the schedule on their own phone from one link, rather than crowding round the organiser's. It began as a tool for my own group.",
     "quirky":
       "A hub of browser games and tools — eleven daily puzzles plus quizzes and calculators. No build step, no backend, no account, no downloads: open it and it runs.",
     "ai-learning-inbox":

@@ -16,7 +16,7 @@ export type Presentation =
 
 /**
  * Note on a decision this type used to encode: `finance-monorepo` was
- * originally embedded live in an iframe, and `badminton-scheduler` was
+ * originally embedded live in an iframe, and the badminton scheduler was
  * explicitly barred from that because its deployment holds a real group's real
  * schedule — an embedded "try it" would have let a stranger edit live data.
  *
@@ -62,21 +62,26 @@ export const projects: Project[] = [
     private: false,
   },
   {
-    slug: "badminton-scheduler",
-    name: "badminton-scheduler",
-    blurb:
-      "Rotation scheduler for a recurring badminton group: balances courts, players, and team-conflict rules, then generates and tracks each week's matches.",
+    slug: "courtly",
+    name: "courtly",
+    blurb: "",
     stack: ["TypeScript", "Cloudflare Workers"],
     presentation: "link",
-    // Link-out only, never embedded: this deployment holds a real group's real
-    // schedule, so an embedded "try it" would let a stranger edit live data.
+    // Renamed from badminton-scheduler in August 2026. The repository kept its
+    // old name; only the product was renamed.
     //
-    // The employer-branding concern on this destination was raised with Ryan
-    // and he confirmed this URL, so the live link stays as-is. The card
-    // thumbnail remains cropped.
-    liveUrl: "https://trulioo-badminton.onrender.com/",
+    // The previous entry here carried two comments that the rename made false,
+    // and both are deleted rather than reworded: one warned about employer
+    // branding on the destination, which no longer applies now that it is
+    // Ryan's own domain, and one said the deployment holds a real group's real
+    // schedule, which describes the internal build rather than this public one.
+    // Courtly requires no signup and stores no group's data.
+    liveUrl: "https://courtly.ryanxu.dev/",
     repoUrl: `${GITHUB}/badminton-scheduler`,
-    image: "/projects/badminton-scheduler-homepage.png",
+    // The product's own OG card, cropped 1512x794 to 1412x794 so the 16:9 card
+    // box crops nothing. Deliberately not a screenshot: this image is designed,
+    // states what the tool does, and stays legible at thumbnail size.
+    image: "/projects/courtly.png",
     private: false,
   },
   {

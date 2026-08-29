@@ -204,8 +204,8 @@ export const zhHK: Dictionary = {
   projects: {
     "finance-monorepo":
       "市場分析主控台：analyst 及 screener 服務建於 Cloudflare Worker API 之上，配合已部署的 React 前端，用於研究與服務健康監察。",
-    "badminton-scheduler":
-      "為恆常羽毛球組別而設的輪換排程工具：平衡場地、球員與隊伍衝突規則，然後生成並追蹤每週賽程。",
+    "courtly":
+      "免費的球拍運動輪換排程工具 — 羽毛球、匹克球、網球、板式網球、乒乓球。貼上球員名單即可生成公平的每一輪：人人有得打、拍檔每輪更換，而不想撞在一起的組合也不會撞在一起。每位球員用自己的手機開同一條連結看賽程，不必再圍著搞手那部電話。它最初是為我自己的球隊而做的。",
     "quirky":
       "集合瀏覽器小遊戲與工具的 hub — 十一款每日謎題，另有測驗與計算機。無 build step、無後端、無需帳戶、無需下載：打開即玩。",
     "ai-learning-inbox":
