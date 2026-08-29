@@ -5,7 +5,6 @@ on:
   push:
     branches:
       - main
-      - staging
 
 permissions:
   contents: read
@@ -57,37 +56,6 @@ jobs:
 
       - name: Deploy Worker
         run: npx wrangler deploy
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-
-  # Staging deploys from the `staging` branch to a separate Worker on
-  # staging.ryanxu.dev. SITE_ENV=staging makes the build emit noindex and a
-  # refusing robots.txt, so the copy cannot compete with production in search.
-  deploy-staging:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/staging'
-    needs: verify
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v5
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v5
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build static export
-        run: npm run build
-        env:
-          SITE_ENV: staging
-
-      - name: Deploy staging Worker
-        run: npx wrangler deploy --env staging
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

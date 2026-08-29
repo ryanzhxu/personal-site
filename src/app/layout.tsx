@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import { site } from "@/content/site";
-import { isStaging } from "@/lib/site-env";
 import { getDictionary } from "@/content/i18n";
 import { Cursor } from "@/components/motion/cursor";
 import { SmoothScrollProvider } from "@/components/motion/smooth-scroll-provider";
@@ -35,9 +34,6 @@ const en = getDictionary("en");
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  // Belt and braces with robots.txt: a crawler that ignores robots.txt still
-  // sees noindex on staging. Absent entirely in production.
-  ...(isStaging ? { robots: { index: false, follow: false } } : {}),
   title: { default: en.meta.title, template: `%s — ${site.name}` },
   description: en.meta.description,
   openGraph: {

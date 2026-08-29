@@ -16,26 +16,5 @@
       "pattern": "ryanxu.dev",
       "custom_domain": true
     }
-  ],
-  // Staging: a second Worker on staging.ryanxu.dev, deployed from the
-  // `staging` branch. Production is never touched by it.
-  //
-  // Only `name` and `routes` are overridden — `assets` and
-  // `compatibility_date` are inheritable keys, so the staging Worker serves
-  // the same ./out directory produced by the same build.
-  //
-  // Staging builds set SITE_ENV=staging, which makes robots.txt disallow
-  // everything and every page emit noindex. Without that, a second copy of
-  // the whole site would compete with ryanxu.dev in search results.
-  "env": {
-    "staging": {
-      "name": "personal-site-staging",
-      "routes": [
-        {
-          "pattern": "staging.ryanxu.dev",
-          "custom_domain": true
-        }
-      ]
-    }
-  }
+  ]
 }
