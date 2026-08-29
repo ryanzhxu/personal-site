@@ -119,7 +119,7 @@ export const en: Dictionary = {
   curiosity: {
     heading: "Curiosity",
     intro:
-      "Not work. I like understanding why a place ended up the way it did, and I hold it to the same standard as everything else here: causes in order, dates attached, and a clear line between what I have established and what I have not.",
+      "Not work. I like understanding why a place ended up the way it did, and I hold it to the same standard as everything else here: causes in order, dates attached, and a clear line between what I have established and what I have not. Mostly North America — that is where I have been travelling.",
     items: {
       "first-freeway": {
         title: "America's first freeway still runs on 1940 rules",
@@ -128,6 +128,10 @@ export const en: Dictionary = {
       "cars-first": {
         title: "Why Los Angeles spreads and New York stacks",
         body: "New York's shape was set in the 19th century, before the car, on an island with nowhere to go but up — so it built density and rail. Los Angeles boomed exactly as mass car ownership arrived, in an open basin with no such constraint, so it built freeways instead. New York: density first, cars adapted to it. Los Angeles: cars first, the city adapted to them.",
+      },
+      "vancouver": {
+        title: "Vancouver is the only major North American city with no downtown freeway",
+        body: "In 1967 council approved an elevated eight-lane freeway along Carrall Street. It would have levelled around 600 houses in Strathcona and carried a ten-metre overpass through the middle of Chinatown. Residents organised against it, the chair of the planning commission resigned in protest, and in 1968 it was voted down. The downtown that exists instead — towers, no ring road — is what that decision produced. New York took its shape before the car and Los Angeles took its shape from the car; Vancouver was offered the Los Angeles version and said no.",
       },
       "alaska": {
         title: "What separates Alaska is the reason it was sold",
