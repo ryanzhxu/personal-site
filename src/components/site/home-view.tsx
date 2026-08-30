@@ -4,8 +4,6 @@ import { Hero } from "./hero";
 import { ProjectsGrid } from "./projects-grid";
 import { ExperienceSection } from "./experience-section";
 import { BeyondResumeSection } from "./beyond-resume-section";
-import { CuriositySection } from "./curiosity-section";
-import { FourCitiesSection } from "./four-cities-section";
 import { ContactSection } from "./contact-section";
 
 /**
@@ -26,8 +24,12 @@ export function HomeView({ dict }: { dict: Dictionary }) {
         <ProjectsGrid dict={dict} />
         <ExperienceSection dict={dict} />
         <BeyondResumeSection dict={dict} />
-        <CuriositySection dict={dict} />
-        <FourCitiesSection dict={dict} />
+        {/* Curiosity and Four cities are hidden, not deleted. Ryan asked for
+            them off the page; the components, the content files and all three
+            locales' copy are untouched, so restoring either is uncommenting
+            one line. The imports stay for the same reason. */}
+        {/* <CuriositySection dict={dict} /> */}
+        {/* <FourCitiesSection dict={dict} /> */}
         <ContactSection dict={dict} />
       </main>
     </div>
