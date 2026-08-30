@@ -25,25 +25,16 @@
 export type CuriosityItem = { id: string };
 
 /**
- * Order matters. The middle three read as one argument about how cities get
- * their shape: a specific road, then the general principle, then the city that
- * was offered the same deal and refused it.
+ * Vancouver used to sit here and now lives in four-cities.ts. It had a
+ * personal half this section has no room for — Curiosity is deliberately
+ * impersonal, an argument about places with no author in it — so it moved
+ * where both halves can exist. Its sources moved with it.
  *
- * On "vancouver" and the test above: it touches displacement and ethnicity,
- * which is why it was checked rather than assumed. It passes where the mission
- * item failed, because the harm here is the thing that was PREVENTED — the
- * item cannot gloss it, the refusal is the whole story — and it is settled,
- * commemorated local history rather than contested.
- *
- * Sources for the Vancouver dates and figures: CBC News, "How nixing a
- * downtown freeway 50 years ago made Vancouver one of the world's most
- * liveable cities"; BC An Untold History, "The Fight to Save Chinatown";
- * Eve Lazarus, "How the Chinese saved Strathcona". Not cited on the page,
- * because no other entry cites inline and one that did would look defensive.
+ * What remains is American, which the intro now states rather than leaves
+ * unexplained.
  */
 export const curiosity: CuriosityItem[] = [
   { id: "first-freeway" },
   { id: "cars-first" },
-  { id: "vancouver" },
   { id: "alaska" },
 ];

@@ -119,7 +119,7 @@ export const en: Dictionary = {
   curiosity: {
     heading: "Curiosity",
     intro:
-      "Not work. I like understanding why a place ended up the way it did, and I hold it to the same standard as everything else here: causes in order, dates attached, and a clear line between what I have established and what I have not. Mostly North America — that is where I have been travelling.",
+      "Not work. I like understanding why a place ended up the way it did, and I hold it to the same standard as everything else here: causes in order, dates attached, and a clear line between what I have established and what I have not. American, because that is where I have been travelling. The cities that are mine are below.",
     items: {
       "first-freeway": {
         title: "America's first freeway still runs on 1940 rules",
@@ -128,10 +128,6 @@ export const en: Dictionary = {
       "cars-first": {
         title: "Why Los Angeles spreads and New York stacks",
         body: "New York's shape was set in the 19th century, before the car, on an island with nowhere to go but up — so it built density and rail. Los Angeles boomed exactly as mass car ownership arrived, in an open basin with no such constraint, so it built freeways instead. New York: density first, cars adapted to it. Los Angeles: cars first, the city adapted to them.",
-      },
-      "vancouver": {
-        title: "Vancouver is the only major North American city with no downtown freeway",
-        body: "In 1967 council approved an elevated eight-lane freeway along Carrall Street. It would have levelled around 600 houses in Strathcona and carried a ten-metre overpass through the middle of Chinatown. Residents organised against it, the chair of the planning commission resigned in protest, and in 1968 it was voted down. The downtown that exists instead — towers, no ring road — is what that decision produced. New York took its shape before the car and Los Angeles took its shape from the car; Vancouver was offered the Los Angeles version and said no.",
       },
       "alaska": {
         title: "What separates Alaska is the reason it was sold",
@@ -172,6 +168,34 @@ export const en: Dictionary = {
       motion: {
         title: "Motion you can turn off",
         body: "The cursor, the dot grid, the radar sweep and the section reveals all check whether your system asks for reduced motion, and render statically when it does. That is not a toggle buried in a menu — it follows the setting your operating system already has.",
+      },
+    },
+  },
+
+  cities: {
+    heading: "Four cities",
+    intro:
+      "Four places I keep coming back to. Each has a reason it looks the way it does, and a reason it is mine — and they are not the same reason.",
+    items: {
+      toronto: {
+        name: "Toronto",
+        fact: "The Spadina Expressway was planned from the 1940s and cancelled on 3 June 1971, its northern stub already built. Toronto had the argument Vancouver had and landed somewhere else: it stopped one expressway, but the Gardiner and the Don Valley Parkway already existed, so the city lives with half the decision. Allen Road still ends where the fight did.",
+        mine: "I was born here and left within a month. I did not come back for twenty-five years, and it still felt like somewhere I was from.",
+      },
+      guangzhou: {
+        name: "Guangzhou",
+        fact: "From 1757 to 1842 a Qing decree made it the only port where Westerners could legally trade. Foreign merchants were confined to the Thirteen Factories on the Pearl River and barred from the rest of the country. It had been a world port for centuries before Shenzhen existed.",
+        mine: "Ten years of my childhood — kindergarten and part of primary school. I did not go back for eight years after leaving, and the first thing I recognised when I did was the food.",
+      },
+      vancouver: {
+        name: "Vancouver",
+        fact: "The only major North American city with no downtown freeway. In 1967 council approved an elevated eight-lane road along Carrall Street that would have levelled around 600 houses in Strathcona and carried a ten-metre overpass through Chinatown. Residents organised against it, the chair of the planning commission resigned in protest, and in 1968 it was voted down.",
+        mine: "Elementary school through university, and every friend I have. Most of my life, and most of the decisions in it.",
+      },
+      "hong-kong": {
+        name: "Hong Kong",
+        fact: "Roughly three-quarters of the territory is mountain or protected country park — about 40% is parkland, protected by law since the 1970s — and only about 7% of the land is zoned for housing. The towers are not what happens when a lot of people arrive. They are what happens when a city keeps most of its land and stacks the rest.",
+        mine: "It reached me across the border in Guangzhou, through news and drama and film, and taught me most of what I know about Cantonese culture before I ever set foot in it.",
       },
     },
   },

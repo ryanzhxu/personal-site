@@ -72,6 +72,13 @@ export type Dictionary = {
     footnote: string;
   };
 
+  cities: {
+    heading: string;
+    intro: string;
+    /** Keyed by id from four-cities.ts. `fact` is the city, `mine` is his. */
+    items: Record<string, { name: string; fact: string; mine: string }>;
+  };
+
   contact: { heading: string; github: string; linkedin: string; resume: string };
 
   resume: {
