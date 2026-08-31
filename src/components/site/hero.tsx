@@ -55,11 +55,14 @@ export function Hero({ dict }: { dict: Dictionary }) {
           {dict.hero.subtext}
         </p>
 
-        {/* Says why the language switcher exists. Without it a visitor meets
-            three locales in the header with no reason given. */}
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-dim">
+        {/* The origin line is hidden, not deleted — dict.hero.origin and all
+            three translations are untouched, so restoring it is uncommenting
+            this block. It said why the language switcher exists; with it off,
+            a visitor meets three locales in the header with no reason given,
+            which is the trade Ryan chose. */}
+        {/* <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-dim">
           {dict.hero.origin}
-        </p>
+        </p> */}
 
         <div className="mt-10 flex flex-wrap items-center gap-3">
           <Magnetic>
