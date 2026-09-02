@@ -126,9 +126,19 @@ export const projects: Project[] = [
     blurb: "",
     stack: ["Next.js", "TypeScript", "Cloudflare Pages"],
     presentation: "link",
-    // Its own designed OG card, 1200x630 cropped to 16:9 so the card box crops
-    // nothing. Like courtly, deliberately not a screenshot: it states what the
-    // tool does and stays legible at thumbnail size.
+    // A homepage screenshot, 1120x630 — unlike courtly, which uses its own
+    // designed OG card. Checked at the size it actually renders (346x195)
+    // rather than judged full-size: this hero is large-type and mostly
+    // whitespace, so the wordmark and headline survive the downscale where a
+    // denser screenshot would turn to mush. The general preference here is
+    // still a designed card; this page just happens to reduce well.
+    //
+    // Two known costs. A screenshot of a live homepage goes stale at the next
+    // redesign. And this one shows a "75 benefits covered" pill — the same
+    // hardcoded count deliberately removed from the blurb — now baked into a
+    // PNG, where no script can catch it drifting. It is illegible at card
+    // size so no visitor reads it, but text inside an image is the one place
+    // this site cannot check its own claims.
     liveUrl: "https://maplebenefits.pages.dev",
     // No repoUrl: the repo is local-only with no remote configured (as quirky).
     image: "/projects/maplebenefits.png",
