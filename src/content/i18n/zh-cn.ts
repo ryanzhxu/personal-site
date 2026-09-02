@@ -69,7 +69,8 @@ export const zhCN: Dictionary = {
 
   work: {
     heading: "项目",
-    intro: "八个项目。已上线的会在新标签页打开；其余仅提供预览，取决于各自涉及什么。",
+    intro: (count) =>
+      `${count} 个项目。已上线的会在新标签页打开；其余仅提供预览，取决于各自涉及什么。`,
     liveLabel: "已上线 · 在新标签页打开",
     privateLabel: "私有项目 · 仅供预览",
     internalLabel: "内部工具 · 仅供预览",

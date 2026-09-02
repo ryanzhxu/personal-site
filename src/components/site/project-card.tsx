@@ -45,8 +45,17 @@ export function ProjectCard({
       ) : null}
 
       <header className="flex flex-wrap items-baseline justify-between gap-2">
-        {/* Repo names are proper nouns — never translated, always monospace. */}
-        <h3 className="font-mono text-base tracking-tight text-foreground">
+        {/* Never translated in any locale — a product name and a repository
+            name are both proper nouns.
+            Monospace only for repos, where lowercase-hyphenated is literally
+            the identifier. Products carry a real brand and get the
+            proportional face, so the grid shows at a glance which cards are
+            things with names and which are repositories. */}
+        <h3
+          className={`text-base tracking-tight text-foreground ${
+            project.kind === "repo" ? "font-mono" : "font-medium"
+          }`}
+        >
           {project.name}
         </h3>
         <span className="text-[0.7rem] uppercase tracking-wider text-muted-dim">

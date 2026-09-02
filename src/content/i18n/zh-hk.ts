@@ -46,7 +46,8 @@ export const zhHK: Dictionary = {
 
   work: {
     heading: "作品",
-    intro: "八個項目。已上線的會在新分頁開啟；其餘只提供預覽，視乎各自涉及甚麼。",
+    intro: (count) =>
+      `${count} 個項目。已上線的會在新分頁開啟；其餘只提供預覽，視乎各自涉及甚麼。`,
     liveLabel: "已上線 · 於新分頁開啟",
     privateLabel: "私人項目 · 只供預覽",
     internalLabel: "內部工具 · 只供預覽",

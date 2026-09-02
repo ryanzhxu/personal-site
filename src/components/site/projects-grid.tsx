@@ -9,7 +9,7 @@ export function ProjectsGrid({ dict }: { dict: Dictionary }) {
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
         <header className="max-w-2xl">
           <h2 className="text-3xl tracking-tight sm:text-4xl">{dict.work.heading}</h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted">{dict.work.intro}</p>
+          <p className="mt-3 text-sm leading-relaxed text-muted">{dict.work.intro(projects.length)}</p>
         </header>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

@@ -32,8 +32,8 @@ export const en: Dictionary = {
 
   work: {
     heading: "Work",
-    intro:
-      "Eight projects. The live ones open in a new tab; the rest show a preview, depending on what each one touches.",
+    intro: (count) =>
+      `${count} projects. The live ones open in a new tab; the rest show a preview, depending on what each one touches.`,
     liveLabel: "Live · opens in a new tab",
     privateLabel: "Private · preview only",
     internalLabel: "Internal · preview only",

@@ -28,7 +28,14 @@ export type Dictionary = {
 
   work: {
     heading: string;
-    intro: string;
+    /**
+     * Takes the real number of projects. It used to be the literal "Eight",
+     * and adding a ninth card made it wrong the same day I warned another
+     * session that hardcoded counts on this site go stale — the quirky card
+     * claimed "eight games" long after there were eighteen. A count nobody
+     * types cannot drift.
+     */
+    intro: (count: number) => string;
     liveLabel: string;
     privateLabel: string;
     internalLabel: string;

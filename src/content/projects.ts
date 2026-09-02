@@ -25,9 +25,28 @@ export type Presentation =
  * stands and is why the four private tools remain `demo` with no URL at all.
  */
 
+/**
+ * Two different kinds of thing share this grid, and they are named by
+ * different rules.
+ *
+ * "product" — a real product with a brand. Quirky, Courtly and MapleBenefits
+ * each capitalise their own name in their <title> and og:site_name, so writing
+ * them lowercase here was not a style choice, it was getting their names
+ * wrong. Chicago initial-caps all-lowercase brand names for readability and
+ * keeps internal capitals, which is why MapleBenefits keeps its B.
+ *
+ * "repo" — a repository identifier. Lowercase-hyphenated IS the name; there is
+ * no brand to capitalise. "Personal-Finance-Hub" would be inventing one.
+ *
+ * The card sets products in the proportional face and repos in monospace, so
+ * the typography encodes the distinction instead of flattening it.
+ */
+export type ProjectKind = "product" | "repo";
+
 export type Project = {
   slug: string;
   name: string;
+  kind: ProjectKind;
   blurb: string;
   stack: string[];
   presentation: Presentation;
@@ -57,7 +76,8 @@ const GITHUB = "https://github.com/ryanzhxu";
 export const projects: Project[] = [
   {
     slug: "quirky",
-    name: "quirky",
+    name: "Quirky",
+    kind: "product",
     blurb: "",
     stack: ["Vanilla JS", "PWA", "Cloudflare Pages"],
     presentation: "link",
@@ -77,7 +97,8 @@ export const projects: Project[] = [
   },
   {
     slug: "courtly",
-    name: "courtly",
+    name: "Courtly",
+    kind: "product",
     blurb: "",
     stack: ["TypeScript", "Cloudflare Workers"],
     presentation: "link",
@@ -100,7 +121,8 @@ export const projects: Project[] = [
   },
   {
     slug: "maplebenefits",
-    name: "maplebenefits",
+    name: "MapleBenefits",
+    kind: "product",
     blurb: "",
     stack: ["Next.js", "TypeScript", "Cloudflare Pages"],
     presentation: "link",
@@ -115,6 +137,7 @@ export const projects: Project[] = [
   {
     slug: "finance-monorepo",
     name: "finance-monorepo",
+    kind: "repo",
     blurb:
       "Market analysis console: an analyst and screener service behind a Cloudflare Worker API, with a deployed React frontend for research and service health.",
     stack: ["Python", "React", "Cloudflare Workers"],
@@ -127,6 +150,7 @@ export const projects: Project[] = [
   {
     slug: "ai-learning-inbox",
     name: "ai-learning-inbox",
+    kind: "repo",
     blurb:
       "Captures AI-related posts as they appear and turns each one into a short summary plus a why-it-matters note, so a feed becomes a reviewable reading queue.",
     stack: ["TypeScript", "Cloudflare Workers"],
@@ -138,6 +162,7 @@ export const projects: Project[] = [
   {
     slug: "career-intel",
     name: "career-intel",
+    kind: "repo",
     blurb:
       "Career intelligence platform that searches authorized job sources and applies hard eligibility gates before any similarity ranking, so results are filtered by what you actually qualify for rather than by keyword overlap.",
     stack: ["TypeScript", "Next.js", "Prisma"],
@@ -147,6 +172,7 @@ export const projects: Project[] = [
   {
     slug: "personal-finance-hub",
     name: "personal-finance-hub",
+    kind: "repo",
     blurb:
       "Balance-sheet-first personal finance app: models what is owned and owed as the primary view, instead of treating transaction history as the center of gravity.",
     stack: ["TypeScript", "Cloudflare Workers"],
@@ -156,6 +182,7 @@ export const projects: Project[] = [
   {
     slug: "position-lens",
     name: "position-lens",
+    kind: "repo",
     blurb:
       "Read-only portfolio review worker. Produces a deterministic after-close review from a point-in-time snapshot — deliberately not a trading system, and it cannot place an order.",
     stack: ["TypeScript", "Cloudflare Workers"],
@@ -165,6 +192,7 @@ export const projects: Project[] = [
   {
     slug: "threads-autoposter",
     name: "threads-autoposter",
+    kind: "repo",
     blurb:
       "Drafting, scheduling, and publishing pipeline for Threads, with generated copy suggestions and the full OAuth wiring needed to post on a real account.",
     stack: ["TypeScript", "Gemini API", "Meta OAuth"],
