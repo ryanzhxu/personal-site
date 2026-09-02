@@ -248,6 +248,8 @@ export const zhCN: Dictionary = {
   },
 
   projects: {
+    "maplebenefits":
+      "免费且保护隐私的工具，助你发现可能错过的加拿大政府福利。只需填一次简短问卷，即可看到你可能符合资格的所有联邦及省级福利 — 按估算金额排序，每项附有浅白的符合理由及申请方法。提供英文、繁体中文及简体中文，无需注册、不作追踪：答案只留在浏览器。",
     "finance-monorepo":
       "市场分析控制台：分析与筛选服务构建在 Cloudflare Worker API 之上，配合已部署的 React 前端，用于研究与服务健康监控。",
     "courtly":

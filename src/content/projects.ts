@@ -99,6 +99,20 @@ export const projects: Project[] = [
     private: false,
   },
   {
+    slug: "maplebenefits",
+    name: "maplebenefits",
+    blurb: "",
+    stack: ["Next.js", "TypeScript", "Cloudflare Pages"],
+    presentation: "link",
+    // Its own designed OG card, 1200x630 cropped to 16:9 so the card box crops
+    // nothing. Like courtly, deliberately not a screenshot: it states what the
+    // tool does and stays legible at thumbnail size.
+    liveUrl: "https://maplebenefits.pages.dev",
+    // No repoUrl: the repo is local-only with no remote configured (as quirky).
+    image: "/projects/maplebenefits.png",
+    private: false,
+  },
+  {
     slug: "finance-monorepo",
     name: "finance-monorepo",
     blurb:

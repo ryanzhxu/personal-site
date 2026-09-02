@@ -212,6 +212,8 @@ export const en: Dictionary = {
   },
 
   projects: {
+    "maplebenefits":
+      "A free, private tool for finding Canadian government benefits you might be missing. Answer a short questionnaire once, then see every federal and provincial benefit you may qualify for — ranked by estimated dollar value, each with plain-language reasons and how to apply. Trilingual in English, Traditional Chinese, and Simplified Chinese, with no signup and no tracking: your answers stay in the browser.",
     "finance-monorepo":
       "Market analysis console: an analyst and screener service behind a Cloudflare Worker API, with a deployed React frontend for research and service health.",
     "courtly":
