@@ -220,6 +220,8 @@ export const en: Dictionary = {
       "A free rotation generator for racquet sports — badminton, pickleball, tennis, padel, table tennis. Paste a player list and it builds fair rounds: everyone plays, partners change, and the pairings you want kept apart stay apart. Every player opens the schedule on their own phone from one link, rather than crowding round the organiser's. It began as a tool for my own group.",
     "quirky":
       "A hub of browser games and tools — eleven daily puzzles plus quizzes and calculators. No build step, no backend, no account, no downloads: open it and it runs.",
+    "neon-keep":
+      "A neon-themed browser arcade with two minigames. A snarky gargoyle guards a vault in a riddle game where you may only ask oblique yes/no questions, never for the password itself. A one-hit-point survival game has you dodge or parry attacks that telegraph their direction, with the timing window shrinking every wave. No build step, no backend, no account.",
     "ai-learning-inbox":
       "Captures AI-related posts as they appear and turns each one into a short summary plus a why-it-matters note, so a feed becomes a reviewable reading queue.",
     "career-intel":

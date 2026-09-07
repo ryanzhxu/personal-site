@@ -1,5 +1,5 @@
 /**
- * The 8 confirmed projects.
+ * The 10 confirmed projects.
  *
  * How each one is allowed to be presented was decided deliberately, per
  * project, on privacy grounds — see `presentation` below. Do not "upgrade" a
@@ -142,6 +142,18 @@ export const projects: Project[] = [
     liveUrl: "https://maplebenefits.pages.dev",
     // No repoUrl: the repo is local-only with no remote configured (as quirky).
     image: "/projects/maplebenefits.png",
+    private: false,
+  },
+  {
+    slug: "neon-keep",
+    name: "Neon Keep",
+    kind: "product",
+    blurb: "",
+    stack: ["Vanilla JS", "GitHub Pages"],
+    presentation: "link",
+    liveUrl: "https://neon-keep.ryanxu.dev/",
+    repoUrl: `${GITHUB}/neon-keep`,
+    image: "/projects/neon-keep.png",
     private: false,
   },
   {
