@@ -1,5 +1,5 @@
 /**
- * The 11 confirmed projects.
+ * The 12 confirmed projects.
  *
  * How each one is allowed to be presented was decided deliberately, per
  * project, on privacy grounds — see `presentation` below. Do not "upgrade" a
@@ -93,6 +93,32 @@ export const projects: Project[] = [
     // card's "Source" link. Restore this line once the repo is pushed.
     image: "/projects/quirky-homepage.png",
     clip: "/projects/quirky.mp4",
+    private: false,
+  },
+  {
+    slug: "vancouver-bus-map",
+    name: "Vancouver Bus Map",
+    kind: "product",
+    blurb: "",
+    stack: ["TypeScript", "Cloudflare Workers", "Durable Objects", "MapLibre"],
+    presentation: "link",
+    // A product, not a repo, by this file's own test: the deployed page titles
+    // itself "Vancouver Bus Map" in initial caps and it owns a subdomain. The
+    // repository keeps the lowercase-hyphenated name, which is why the Source
+    // link and the card title disagree — that is correct, they are different
+    // things.
+    liveUrl: "https://vanbus.ryanxu.dev/",
+    repoUrl: `${GITHUB}/vancouver-bus-map`,
+    // A live screenshot rather than a designed card, which is the exception
+    // here and earns it: the subject IS the picture. 490-odd bus markers over
+    // a recognisable Vancouver reads at 346x195 where a wordmark would say
+    // less. Captured zoomed to downtown on purpose — the full-region view puts
+    // every marker below two pixels and the fleet turns to noise.
+    //
+    // It carries the usual screenshot cost: a live bus count and a "24s ago"
+    // are baked into the PNG where no script can catch them drifting. Both are
+    // illegible at card size, and neither is a claim the blurb repeats.
+    image: "/projects/vancouver-bus-map.png",
     private: false,
   },
   {

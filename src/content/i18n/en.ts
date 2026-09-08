@@ -218,6 +218,8 @@ export const en: Dictionary = {
       "Market analysis console: an analyst and screener service behind a Cloudflare Worker API, with a deployed React frontend for research and service health.",
     "courtly":
       "A free rotation generator for racquet sports — badminton, pickleball, tennis, padel, table tennis. Paste a player list and it builds fair rounds: everyone plays, partners change, and the pairings you want kept apart stay apart. Every player opens the schedule on their own phone from one link, rather than crowding round the organiser's. It began as a tool for my own group.",
+    "vancouver-bus-map":
+      "A live map of every bus in Metro Vancouver, shaped by one constraint: TransLink allows 1,000 API requests per day per key. No browser ever calls TransLink — a single Durable Object owns every request, and a test fails the build if a change would overspend the cap. Between polls each bus is projected forward along its real route at its own measured speed, and its marker fades as that prediction ages, so the map never presents a guess as a fact.",
     "quirky":
       "A hub of browser games and tools — eleven daily puzzles plus quizzes and calculators. No build step, no backend, no account, no downloads: open it and it runs.",
     "neon-keep":
