@@ -1,5 +1,5 @@
 /**
- * The 10 confirmed projects.
+ * The 11 confirmed projects.
  *
  * How each one is allowed to be presented was decided deliberately, per
  * project, on privacy grounds — see `presentation` below. Do not "upgrade" a
@@ -154,6 +154,21 @@ export const projects: Project[] = [
     liveUrl: "https://neon-keep.ryanxu.dev/",
     repoUrl: `${GITHUB}/neon-keep`,
     image: "/projects/neon-keep.png",
+    private: false,
+  },
+  {
+    slug: "personality",
+    name: "Personality",
+    kind: "product",
+    blurb: "",
+    stack: ["Vanilla JS", "Cloudflare Pages"],
+    presentation: "link",
+    liveUrl: "https://personality.ryanxu.dev/",
+    repoUrl: `${GITHUB}/typetest`,
+    // The site's own root social card: dark, on-brand, and states the promise
+    // in one line, so it stays legible at thumbnail size the way a homepage
+    // screenshot of this page's mostly-whitespace intro would not.
+    image: "/projects/personality.png",
     private: false,
   },
   {
