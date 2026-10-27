@@ -4,7 +4,10 @@ import { labSite } from "@/content/lab";
 
 export const metadata: Metadata = {
   metadataBase: new URL(labSite.url),
-  title: labSite.name,
+  // `absolute` opts out of the root layout's `%s — Ryan Xu` title template —
+  // a plain string here still gets wrapped by the inherited template, which
+  // is exactly the identity mixup this page exists to avoid.
+  title: { absolute: labSite.name },
   description: labSite.tagline,
   alternates: { canonical: labSite.url },
   openGraph: {
