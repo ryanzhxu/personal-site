@@ -14,6 +14,7 @@ export function Hero() {
     <section
       id="lab-hero"
       className="relative flex h-screen snap-start flex-col items-center justify-center gap-4 px-5 text-center"
+      style={{ background: "var(--lab-bg)" }}
     >
       <img
         src="/lab/logo-mark.png"
@@ -26,7 +27,10 @@ export function Hero() {
       <p className="max-w-md text-sm text-white/70 sm:text-base">
         {labSite.tagline}
       </p>
-      <p className="absolute bottom-8 text-xs text-white/50 sm:text-sm">
+      <p
+        className="absolute bottom-8 text-xs sm:text-sm"
+        style={{ color: "var(--lab-accent)" }}
+      >
         ↓ scroll
       </p>
     </section>
