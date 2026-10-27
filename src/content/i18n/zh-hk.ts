@@ -27,7 +27,7 @@ export const zhHK: Dictionary = {
       "軟件工程師，專注雲端基建、production AI 系統，以及受規管級別的 backend 工具。",
   },
 
-  nav: { work: "作品", experience: "工作經驗", beyond: "履歷以外", resume: "履歷", contact: "聯絡" },
+  nav: { work: "作品", experience: "工作經驗", beyond: "履歷以外", resume: "履歷", contact: "聯絡", lab: "rxlab" },
 
   hero: {
     headline: "軟件工程師，專注 backend 與 applied AI。",

@@ -50,7 +50,7 @@ export const zhCN: Dictionary = {
       "软件工程师，专注云基础设施、生产环境 AI 系统，以及受监管级别的后端工具。",
   },
 
-  nav: { work: "项目", experience: "工作经历", beyond: "简历之外", resume: "简历", contact: "联系" },
+  nav: { work: "项目", experience: "工作经历", beyond: "简历之外", resume: "简历", contact: "联系", lab: "rxlab" },
 
   hero: {
     headline: "软件工程师，专注后端与 AI 应用。",

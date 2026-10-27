@@ -13,7 +13,7 @@ export const en: Dictionary = {
       "Software engineer working on cloud infrastructure, production AI systems, and regulated-grade backend tooling.",
   },
 
-  nav: { work: "Work", experience: "Experience", beyond: "Beyond", resume: "Resume", contact: "Contact" },
+  nav: { work: "Work", experience: "Experience", beyond: "Beyond", resume: "Resume", contact: "Contact", lab: "rxlab" },
 
   hero: {
     headline: "Software engineer, backend and applied AI.",

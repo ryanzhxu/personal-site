@@ -28,6 +28,7 @@ export function Header({ dict, path }: { dict: Dictionary; path: string }) {
     { label: dict.nav.beyond, href: `${localePath(dict.locale, "/")}#beyond` },
     { label: dict.nav.resume, href: localePath(dict.locale, "/resume/") },
     { label: dict.nav.contact, href: `${localePath(dict.locale, "/")}#contact` },
+    { label: dict.nav.lab, href: "https://lab.ryanxu.dev", external: true },
   ];
 
   return (
@@ -62,17 +63,31 @@ export function Header({ dict, path }: { dict: Dictionary; path: string }) {
             100% + 40px, which overflows the row and pushed the language and
             theme controls off the right edge of a 390px screen. */}
         <ul className="order-3 flex w-full items-center gap-x-1 overflow-x-auto [scrollbar-width:none] sm:order-2 sm:ml-auto sm:w-auto sm:gap-x-2 sm:overflow-x-visible [&::-webkit-scrollbar]:hidden">
-          {items.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                data-cursor-hover
-                className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-2 text-xs text-muted transition-colors hover:text-foreground sm:px-3 sm:text-sm"
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
+          {items.map((item) =>
+            item.external ? (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor-hover
+                  className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-2 text-xs text-muted transition-colors hover:text-foreground sm:px-3 sm:text-sm"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ) : (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  data-cursor-hover
+                  className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-2 text-xs text-muted transition-colors hover:text-foreground sm:px-3 sm:text-sm"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ),
+          )}
         </ul>
       </nav>
     </header>

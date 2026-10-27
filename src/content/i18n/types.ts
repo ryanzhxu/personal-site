@@ -14,7 +14,14 @@ export type Dictionary = {
 
   meta: { title: string; description: string };
 
-  nav: { work: string; experience: string; beyond: string; resume: string; contact: string };
+  nav: {
+    work: string;
+    experience: string;
+    beyond: string;
+    resume: string;
+    contact: string;
+    lab: string;
+  };
 
   hero: {
     headline: string;
