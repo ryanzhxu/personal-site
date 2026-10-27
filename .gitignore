@@ -37,3 +37,6 @@ next-env.d.ts
 
 # downloaded source fonts for subsetting (~120MB, not committed)
 /.font-sources/
+
+# brainstorming mockup scratch space
+/.superpowers/
