@@ -166,6 +166,27 @@ body[data-custom-cursor="true"] button {
   font-family: var(--font-space-grotesk), system-ui, sans-serif;
 }
 
+/* lab.ryanxu.dev tokens — the showcase page is dark-only regardless of the
+   visitor's theme choice, so these live outside the light/dark blocks above
+   and are never redefined. Consumed by AppSection's scrim and "Explore →"
+   link, and by Hero/LabNav/ClosingSection on the same page. */
+:root {
+  --lab-bg: #05050a;
+  --lab-accent: #5b8bff;
+}
+
+@keyframes ken-burns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+.ken-burns {
+  animation: ken-burns 20s ease-out both alternate;
+}
+
 ::selection {
   background: var(--accent);
   color: #0b0b0c;
