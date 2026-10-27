@@ -62,14 +62,14 @@ Expected: every file reports `pixelWidth: 1920` and `pixelHeight: 1080`.
 
 Run: `cp public/projects/quirky.mp4 public/lab/quirky.mp4`
 
-- [ ] **Step 4: Export the rxlab logo mark from Canva**
+- [ ] **Step 4: Export the rxlab logo marks from Canva**
 
-Use the Canva MCP tools to search for the rxlab logo design (the on-file asset IDs — `MAHYaMfpdv8` etc. — are profile-picture IDs, not design IDs, so search by name/recent designs first to find the real design ID), then export the icon-only, dark-background version as a PNG at the largest available size. Save the exported file to `public/lab/logo-mark.png`.
+Use the Canva MCP tools to search for the rxlab logo design (the on-file asset IDs — `MAHYaMfpdv8`, `MAHYaPwph4Q`, etc. — are profile-picture IDs, not design IDs, so search by name/recent designs first to find the real design IDs). Export two versions, both dark-background: the icon-only mark, saved to `public/lab/logo-mark.png`, and the icon+wordmark lockup, saved to `public/lab/logo-lockup.png` (consumed by Task 4's OG image).
 
-- [ ] **Step 5: Verify the logo file**
+- [ ] **Step 5: Verify the logo files**
 
-Run: `sips -g pixelWidth -g pixelHeight public/lab/logo-mark.png`
-Expected: a square image, ≥512px on each side.
+Run: `sips -g pixelWidth -g pixelHeight public/lab/logo-mark.png public/lab/logo-lockup.png`
+Expected: both report dimensions, each ≥512px on its shorter side.
 
 - [ ] **Step 6: Commit**
 
@@ -306,7 +306,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
 - [ ] **Step 4: Produce `public/lab/og.png`**
 
-A 1200×630 PNG: dark background, rxlab mark, tagline. Can be assembled from the Canva wordmark lockup exported in Task 1, cropped/padded to 1200×630.
+A 1200×630 PNG: dark background, rxlab mark, tagline. Assembled from `public/lab/logo-lockup.png` (Task 1), cropped/padded to 1200×630.
 
 - [ ] **Step 5: Verify**
 
