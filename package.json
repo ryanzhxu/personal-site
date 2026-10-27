@@ -3,10 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "wrangler types",
     "dev": "next dev",
+    "prebuild": "wrangler types",
     "build": "next build",
     "check": "npm run typecheck && npm run lint",
     "lint": "eslint",
+    "pretypecheck": "wrangler types",
     "typecheck": "tsc --noEmit",
     "preview": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy",
