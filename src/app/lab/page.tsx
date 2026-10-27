@@ -6,7 +6,10 @@ import { ClosingSection } from "@/components/lab/closing-section";
 
 export default function LabPage() {
   return (
-    <div className="h-screen snap-y snap-mandatory overflow-y-scroll">
+    <div
+      className="h-screen snap-y snap-mandatory overflow-y-scroll"
+      data-lenis-prevent
+    >
       <LabNav />
       <Hero />
       {labApps.map((app) => (
