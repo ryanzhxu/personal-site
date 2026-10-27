@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(labSite.url),
   title: labSite.name,
   description: labSite.tagline,
+  alternates: { canonical: labSite.url },
   openGraph: {
     title: labSite.name,
     description: labSite.tagline,

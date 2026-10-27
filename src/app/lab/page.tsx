@@ -8,6 +8,7 @@ export default function LabPage() {
   return (
     <div
       className="h-screen snap-y snap-mandatory overflow-y-scroll"
+      style={{ background: "var(--lab-bg)" }}
       data-lenis-prevent
     >
       <LabNav />
