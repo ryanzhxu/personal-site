@@ -5,10 +5,14 @@ import { labSite } from "@/content/lab";
 import { useMotionPreference } from "@/components/motion/use-motion-preference";
 
 /**
- * Sticky top nav showing only the rxlab mark. Stays hidden while the hero
- * (`#lab-hero`, rendered by `Hero`) is in view, then fades in once the
- * visitor scrolls past it — so the nav never competes with the hero's own
- * mark for attention.
+ * Top nav showing only the rxlab mark, pinned to the viewport as the page
+ * scrolls. Stays hidden while the hero (`#lab-hero`, rendered by `Hero`) is
+ * in view, then fades in once the visitor scrolls past it — so the nav never
+ * competes with the hero's own mark for attention.
+ *
+ * `fixed`, not `position: sticky`: a sticky element still occupies its slot
+ * in document flow even at `opacity-0`, which would push every `h-screen`
+ * section below it down and clip their bottoms out of the viewport.
  *
  * Under reduced motion we skip the observer and the fade entirely: the nav
  * just shows at full opacity immediately, the same "no animated transition"
