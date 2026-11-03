@@ -13,6 +13,13 @@ import { useMotionPreference } from "./use-motion-preference";
  * native cursor alone. That is decided before first paint rather than by
  * hiding something afterwards, so there is no flash.
  *
+ * Also renders nothing on the lab showcase, which intentionally gets the
+ * plain native pointer instead — checking the hostname as well as the path
+ * matters here: `lab.ryanxu.dev` serves that route with no `/lab` prefix in
+ * the URL at all (the Worker rewrite in `src/worker.ts` is invisible to the
+ * browser), so a path-only check would miss it on the one domain visitors
+ * actually use.
+ *
  * Positions are written straight to the DOM. Routing pointer movement through
  * React state would re-render the tree every frame.
  */
@@ -20,8 +27,15 @@ export function Cursor() {
   const dotRef = useRef<HTMLDivElement | null>(null);
   const ringRef = useRef<HTMLDivElement | null>(null);
   const preference = useMotionPreference();
+  const isLab =
+    typeof window !== "undefined" &&
+    (window.location.hostname === "lab.ryanxu.dev" ||
+      window.location.pathname.startsWith("/lab"));
   const enabled =
-    preference !== null && preference.finePointer && !preference.reduceMotion;
+    preference !== null &&
+    preference.finePointer &&
+    !preference.reduceMotion &&
+    !isLab;
 
   useEffect(() => {
     if (!enabled) return;

@@ -65,3 +65,18 @@ export const labApps: LabApp[] = [
     background: { type: "image", src: "/lab/personality.png" },
   },
 ];
+
+/**
+ * Hero + every app + the closer, in scroll order — the one source the
+ * section-nav ticks read from, so they never drift out of sync with the
+ * actual stack in `lab/page.tsx`.
+ */
+export const labSections = [
+  { slug: "hero", id: "lab-hero", name: labSite.name },
+  ...labApps.map((app) => ({
+    slug: app.slug,
+    id: `lab-${app.slug}`,
+    name: app.name,
+  })),
+  { slug: "closing", id: "lab-closing", name: "Follow" },
+] as const;

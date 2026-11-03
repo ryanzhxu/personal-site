@@ -21,7 +21,7 @@ export function AppSection({ app }: { app: LabApp }) {
   const animate = preference !== null && !preference.reduceMotion;
 
   return (
-    <section className="relative h-screen snap-start overflow-hidden">
+    <section id={`lab-${app.slug}`} className="relative h-screen snap-start overflow-hidden">
       {app.background.type === "video" ? (
         <video
           className="absolute inset-0 h-full w-full object-cover"

@@ -10,6 +10,7 @@ import { labSite } from "@/content/lab";
 export function ClosingSection() {
   return (
     <section
+      id="lab-closing"
       className="relative flex h-screen snap-start flex-col items-center justify-center gap-8 px-5 text-center"
       style={{ background: "var(--lab-bg)" }}
     >
