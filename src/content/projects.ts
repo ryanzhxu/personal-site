@@ -165,7 +165,7 @@ export const projects: Project[] = [
     // PNG, where no script can catch it drifting. It is illegible at card
     // size so no visitor reads it, but text inside an image is the one place
     // this site cannot check its own claims.
-    liveUrl: "https://maplebenefits.pages.dev",
+    liveUrl: "https://getmaplebenefits.ca",
     // No repoUrl: the repo is local-only with no remote configured (as quirky).
     image: "/projects/maplebenefits.png",
     private: false,

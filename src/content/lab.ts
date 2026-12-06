@@ -47,7 +47,7 @@ export const labApps: LabApp[] = [
     slug: "maplebenefits",
     name: "MapleBenefits",
     oneLiner: "Every benefit you qualify for, found in one search.",
-    liveUrl: "https://maplebenefits.pages.dev",
+    liveUrl: "https://getmaplebenefits.ca",
     background: { type: "image", src: "/lab/maplebenefits.png" },
   },
   {
