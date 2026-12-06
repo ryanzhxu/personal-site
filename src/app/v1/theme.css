@@ -1,0 +1,70 @@
+/**
+ * Light/dark tokens for the /v1 preview routes only, scoped under
+ * [data-v1-root] so nothing here can leak into the real site's own tokens
+ * in globals.css. Keys off the same `data-theme` attribute the real
+ * ThemeToggle already stamps onto <html> (see theme-toggle.tsx) — no
+ * separate toggle plumbing needed here, just different values to react to.
+ *
+ * Light is the default/base — this design was built and reviewed in light
+ * first, unlike the main site which defaults dark. Dark is the override.
+ *
+ * Dark picked after comparing candidates: a near-black ground with a light
+ * (not black) hard-shadow — a black shadow on a near-black page was almost
+ * invisible, which quietly killed the whole hard-shadow identity that makes
+ * this design read as brutalist in the first place.
+ */
+
+[data-v1-root] {
+  --v1-bg: #efeee8;
+  --v1-ink: #161513;
+  --v1-muted: #3a3a3a;
+  --v1-muted-dim: #6b675c;
+  --v1-accent: #c8321e;
+  --v1-card: #ffffff;
+  --v1-card-hover: #f3f2ec;
+  --v1-shadow: #161513;
+  --v1-hairline: #cfcdc4;
+  --v1-grid-line: rgba(22, 21, 19, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  /* System says dark, visitor hasn't made an explicit choice yet. */
+  [data-v1-root] {
+    --v1-bg: #0e0d0b;
+    --v1-ink: #f2efe6;
+    --v1-muted: #b9b4a6;
+    --v1-muted-dim: #8a8578;
+    --v1-accent: #ff6b4a;
+    --v1-card: #1c1a16;
+    --v1-card-hover: #242219;
+    --v1-shadow: #f2efe6;
+    --v1-hairline: #332f28;
+    --v1-grid-line: rgba(242, 239, 230, 0.05);
+  }
+}
+
+html[data-theme="light"] [data-v1-root] {
+  --v1-bg: #efeee8;
+  --v1-ink: #161513;
+  --v1-muted: #3a3a3a;
+  --v1-muted-dim: #6b675c;
+  --v1-accent: #c8321e;
+  --v1-card: #ffffff;
+  --v1-card-hover: #f3f2ec;
+  --v1-shadow: #161513;
+  --v1-hairline: #cfcdc4;
+  --v1-grid-line: rgba(22, 21, 19, 0.05);
+}
+
+html[data-theme="dark"] [data-v1-root] {
+  --v1-bg: #0e0d0b;
+  --v1-ink: #f2efe6;
+  --v1-muted: #b9b4a6;
+  --v1-muted-dim: #8a8578;
+  --v1-accent: #ff6b4a;
+  --v1-card: #1c1a16;
+  --v1-card-hover: #242219;
+  --v1-shadow: #f2efe6;
+  --v1-hairline: #332f28;
+  --v1-grid-line: rgba(242, 239, 230, 0.05);
+}
