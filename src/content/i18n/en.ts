@@ -236,6 +236,8 @@ export const en: Dictionary = {
       "Read-only portfolio review. It turns a point-in-time snapshot into a deterministic after-close report, requesting outside research only when a position warrants it. There is no order endpoint, by design.",
     "threads-autoposter":
       "Drafting, scheduling, and publishing for Threads. Built to be exercisable before real credentials exist: publishing runs dry by default, and copy generation falls back to deterministic placeholders when no API key is set.",
+    "robofolio":
+      "Two isolated, no-human-in-the-loop paper-trading strategies against the IBKR API — a systematic approach and a signal-reactive one fed by finance-monorepo — each on its own fixed starting allocation with an automatic drawdown kill switch, fully separate from any real portfolio.",
   },
 
   switcher: { label: "Language" },
