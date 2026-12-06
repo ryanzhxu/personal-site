@@ -251,6 +251,8 @@ export const zhHK: Dictionary = {
       "唯讀的投資組合檢視。將某一時點的快照轉為確定性的收市後報告，僅在有需要時才向外請求研究資料。刻意不設下單 endpoint。",
     "threads-autoposter":
       "Threads 的草擬、排程與發佈。設計上在接入真實憑證之前已可完整試行：發佈預設為 dry run，未設 API key 時文案生成回退至確定性的預設內容。",
+    "robofolio":
+      "兩個互相隔離、無人值守的自動交易策略，透過 IBKR API 落盤——一個是系統化策略，另一個根據 finance-monorepo 的訊號反應——各自分配固定起始資金，並設有自動回撤 kill switch，與任何真實投資組合完全隔離。",
   },
 
   switcher: { label: "語言" },

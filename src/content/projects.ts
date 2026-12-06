@@ -262,4 +262,17 @@ export const projects: Project[] = [
     presentation: "demo",
     private: true,
   },
+  {
+    slug: "robofolio",
+    name: "robofolio",
+    kind: "repo",
+    blurb:
+      "Two isolated, no-human-in-the-loop paper-trading strategies against the IBKR API — a systematic approach and a signal-reactive one fed by finance-monorepo — each on its own fixed starting allocation with an automatic drawdown kill switch, fully separate from any real portfolio.",
+    stack: ["Python", "IBKR API"],
+    // Demo only, deliberately: an autonomous trading system is not something
+    // to link out to live, even on paper money. The repo itself is public.
+    presentation: "demo",
+    repoUrl: `${GITHUB}/robofolio`,
+    private: false,
+  },
 ];

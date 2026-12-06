@@ -1,14 +1,15 @@
 /**
  * Flow diagrams for the project cards that have no publishable screenshot.
  *
- * Four of these five are private tools and one is a headless worker, so there
- * is no honest still to capture. A diagram shows how the system is arranged
- * without inventing a UI that does not exist.
+ * Four of these six are private tools, one is a headless worker, and one
+ * (robofolio) is an autonomous trading system with no safe UI to show, so
+ * there is no honest still to capture for any of them. A diagram shows how
+ * the system is arranged without inventing a UI that does not exist.
  *
  * WHY NOT DERIVED FROM `stack`: the obvious approach — generate the picture
  * from each project's declared technologies — collapses. ai-learning-inbox,
  * personal-finance-hub, and position-lens all declare exactly
- * `TypeScript, Cloudflare Workers`, so three of the five cards would come out
+ * `TypeScript, Cloudflare Workers`, so three of the six cards would come out
  * near-identical. These are hand-placed from each system's SHAPE instead: what
  * it does to data on the way through. That is what actually differs.
  *
@@ -16,7 +17,7 @@
  * describing. Everything else is hairline weight.
  *
  * Coordinates are fractions of the box (0-1), origin top-left. Hand-placed on
- * purpose: five diagrams is far too few to justify a layout engine, and an
+ * purpose: six diagrams is far too few to justify a layout engine, and an
  * automatic one looked worse at this size.
  *
  * These are decorative. The card's title and blurb carry the meaning, so the
@@ -118,5 +119,31 @@ export const projectDiagrams: Record<string, Diagram> = {
       n(0.55, 0.8, "dot"),
     ],
     edges: [e(0, 1), e(1, 2), e(2, 3, "faint"), e(2, 4), e(4, 0)],
+  },
+
+  /**
+   * Two strategies, two isolated accounts, drawn as two separate inputs that
+   * never touch — but both run through the same shape of gate before an
+   * order can go out. The gate is the drawdown kill switch; the dashed branch
+   * is where a strategy that breached it actually goes: paused, not traded.
+   */
+  "robofolio": {
+    nodes: [
+      n(0.08, 0.26, "dot"),
+      n(0.08, 0.74, "dot"),
+      n(0.32, 0.26, "box"),
+      n(0.32, 0.74, "box"),
+      n(0.58, 0.5, "gate"),
+      n(0.84, 0.5, "accent"),
+      n(0.58, 0.86, "dot"),
+    ],
+    edges: [
+      e(0, 2),
+      e(1, 3),
+      e(2, 4),
+      e(3, 4),
+      e(4, 5),
+      e(4, 6, "dashed"),
+    ],
   },
 };
