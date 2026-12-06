@@ -22,10 +22,15 @@ export function ProjectCard({
   // untranslated copy rather than an empty card.
   const blurb = dict.projects[project.slug];
   const diagram = projectDiagrams[project.slug];
+  // Every card shows the same number of tags, so cards stay the same height
+  // regardless of how many technologies a project's stack actually lists.
+  const maxTags = 3;
+  const visibleStack = project.stack.slice(0, maxTags);
+  const hiddenStackCount = project.stack.length - visibleStack.length;
 
   return (
     <article
-      className={`relative flex h-full flex-col gap-4 rounded-xl border border-hairline bg-surface p-5 transition-colors ${
+      className={`relative flex h-full flex-col gap-3 rounded-xl border border-hairline bg-surface p-4 transition-colors ${
         isLive ? "hover:border-accent/60" : ""
       }`}
     >
@@ -44,7 +49,11 @@ export function ProjectCard({
         />
       ) : null}
 
-      <header className="flex flex-wrap items-baseline justify-between gap-2">
+      {/* flex-nowrap + shrink-0 on the label: the label must never wrap onto
+          its own line (that doubled the header's height for longer repo
+          names paired with the longer "private/internal" labels) — the
+          title truncates into whatever space is left instead. */}
+      <header className="flex flex-nowrap items-baseline justify-between gap-2">
         {/* Never translated in any locale — a product name and a repository
             name are both proper nouns.
             Monospace only for repos, where lowercase-hyphenated is literally
@@ -52,13 +61,13 @@ export function ProjectCard({
             proportional face, so the grid shows at a glance which cards are
             things with names and which are repositories. */}
         <h3
-          className={`text-base tracking-tight text-foreground ${
+          className={`min-w-0 truncate text-base tracking-tight text-foreground ${
             project.kind === "repo" ? "font-mono" : "font-medium"
           }`}
         >
           {project.name}
         </h3>
-        <span className="text-[0.7rem] uppercase tracking-wider text-muted-dim">
+        <span className="shrink-0 whitespace-nowrap text-[0.7rem] uppercase tracking-wider text-muted-dim">
           {availability(project, dict)}
         </span>
       </header>
@@ -76,10 +85,17 @@ export function ProjectCard({
         <ProjectDiagram diagram={diagram} />
       ) : null}
 
-      <p className="text-sm leading-relaxed text-muted">{blurb}</p>
+      {/* min-h reserves the full 2 lines even when a blurb is short enough to
+          only need one — line-clamp only caps a maximum, it doesn't reserve a
+          minimum, so without this a short blurb still makes a shorter card. */}
+      <p className="line-clamp-2 min-h-[2.85rem] text-sm leading-relaxed text-muted">{blurb}</p>
 
-      <ul className="flex flex-wrap gap-2">
-        {project.stack.map((tech) => (
+      {/* Fixed to one row's height and clips an overflowing wrap: a 4th chip
+          (3 visible + the "+N" badge) doesn't always fit one row for longer
+          tech names, and a wrapped 2nd row would make this card taller than
+          the rest. The full stack is one click away on the repo itself. */}
+      <ul className="flex h-8 flex-wrap gap-2 overflow-hidden">
+        {visibleStack.map((tech) => (
           <li
             key={tech}
             className="rounded-full border border-hairline px-2.5 py-1 font-mono text-[0.7rem] text-muted-dim"
@@ -87,10 +103,18 @@ export function ProjectCard({
             {tech}
           </li>
         ))}
+        {hiddenStackCount > 0 ? (
+          <li className="rounded-full border border-hairline px-2.5 py-1 font-mono text-[0.7rem] text-muted-dim">
+            +{hiddenStackCount}
+          </li>
+        ) : null}
       </ul>
 
-      {/* z-20 keeps Source clickable above the stretched overlay link. */}
-      <footer className="relative z-20 mt-auto flex flex-wrap gap-4 pt-2">
+      {/* z-20 keeps Source clickable above the stretched overlay link.
+          min-h reserves the Source link's own height even when a project has
+          no repoUrl, so a card without a Source link isn't shorter than one
+          with it. */}
+      <footer className="relative z-20 mt-auto flex min-h-[3.25rem] flex-wrap gap-4 pt-2">
         {project.repoUrl ? (
           <a
             href={project.repoUrl}
