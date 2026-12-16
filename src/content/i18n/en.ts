@@ -226,6 +226,8 @@ export const en: Dictionary = {
       "A neon-themed browser arcade with two minigames. A snarky gargoyle guards a vault in a riddle game where you may only ask oblique yes/no questions, never for the password itself. A one-hit-point survival game has you dodge or parry attacks that telegraph their direction, with the timing window shrinking every wave. No build step, no backend, no account.",
     "personality":
       "A four-letter test that tells you which second type is living in your result. Thirty-six questions, a seven-point scale, and no running tally on screen while you answer. No account, nothing saved, nothing sent anywhere.",
+    "farewatch":
+      "Watches flight prices and emails you when a route drops below its price cap. Watches are created through a password-gated admin page, with a public form for requesting new ones — requests need approval before going live. A daily search budget is split across every active watch so no single route can drain it.",
     "ai-learning-inbox":
       "Captures AI-related posts as they appear and turns each one into a short summary plus a why-it-matters note, so a feed becomes a reviewable reading queue.",
     "career-intel":
