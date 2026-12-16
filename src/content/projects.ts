@@ -1,5 +1,5 @@
 /**
- * The 12 confirmed projects.
+ * The 13 confirmed projects.
  *
  * How each one is allowed to be presented was decided deliberately, per
  * project, on privacy grounds — see `presentation` below. Do not "upgrade" a
@@ -68,12 +68,26 @@ export type Project = {
 const GITHUB = "https://github.com/ryanzhxu";
 
 /**
- * Card order is deliberate, not chronological. The two a visitor can click and
- * understand immediately lead: quirky is live and playable in one tap, courtly
- * is live and explains itself in a sentence. The private tools follow, because
- * a card nobody can open is a weaker opening than one they can.
+ * Card order is deliberate, not chronological. Farewatch leads by request.
+ * After that, the two a visitor can click and understand immediately follow:
+ * quirky is live and playable in one tap, courtly is live and explains itself
+ * in a sentence. The private tools come last, because a card nobody can open
+ * is a weaker opening than one they can.
  */
 export const projects: Project[] = [
+  {
+    slug: "farewatch",
+    name: "Farewatch",
+    kind: "product",
+    blurb: "",
+    stack: ["TypeScript", "Cloudflare Workers"],
+    presentation: "link",
+    liveUrl: "https://farewatch.ryanxu.dev/",
+    repoUrl: `${GITHUB}/farewatch`,
+    // No image yet: no screenshot has been captured for the public subscribe
+    // page. Falls back to no preview block until one is added.
+    private: false,
+  },
   {
     slug: "quirky",
     name: "Quirky",
