@@ -84,8 +84,10 @@ export const projects: Project[] = [
     presentation: "link",
     liveUrl: "https://farewatch.ryanxu.dev/",
     repoUrl: `${GITHUB}/farewatch`,
-    // No image yet: no screenshot has been captured for the public subscribe
-    // page. Falls back to no preview block until one is added.
+    // A designed card, not a screenshot: the subscribe page itself is mostly a
+    // plain form, so this states the product's promise and shows a sample
+    // deal instead, using the project's own two-tone wordmark and palette.
+    image: "/projects/farewatch.png",
     private: false,
   },
   {
